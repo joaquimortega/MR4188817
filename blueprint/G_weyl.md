@@ -19,3 +19,12 @@ In the paper the tangent space of `ℋ_N` has the Weyl norm; then the factor `�
 **`weylNorm_comp_unitary`.** `J(a) = ∫_{ℂ²}|g(ζ)|²e^{-‖ζ‖²}dζ = π²N!‖g‖²`: monomials are orthogonal, `∫_ℂ|x|^{2i}e^{-|x|²} = πi!`. A unitary map preserves the volume of `ℂ²` and `‖ζ‖`. The volume of `C2 = EuclideanSpace ℂ (Fin 2)` as a real inner product space against the product `ℂ×ℂ`: `EuclideanSpace.volume_preserving_…`. **Recommended**, without integrals (there is no volume lemma for `EuclideanSpace ℂ (Fin 2)` in Mathlib): polarize; the Weyl inner product has the reproducing property `⟨K_w, b⟩ = homEval b w`, `K_w = ⟨w,·⟩^N`, `K_w∘U = K_{U⁻¹w}`; so `b ↦ b∘U` preserves `⟨K_w,K_{w'}⟩ = ⟨w',w⟩^N`, and the `K_w` span the space (dimension `N+1`: Vandermonde).
 **`exists_homEval_comp`**: expand `(αx+βy)^i(γx+δy)^{N-i}`; or: `MvPolynomial` homogeneous of degree `N`. An induction-free way: the coefficients of the polynomial `∑a_i(αX+β)^i(γX+δ)^{N-i}` of degree `≤ N`, and homogeneity (`y ≠ 0`), then continuity for `y = 0`.
 **`weylNorm_sq_eq_integral_plane`**: polar coordinates, orthogonality in the angle, `∫_0^∞ 2r^{2i+1}(1+r²)^{-N-2}dr = i!(N-i)!/(N+1)!`.
+
+## Implementation notes
+The written arguments are followed. Small differences:
+* `exists_homEval_comp` uses the kernels too: `a = ∑ c_k K_{w_k}`, and then `b = ∑ c_k K_{U†w_k}`. That the kernels of `w_k = (1,k)`, `k ≤ N`, span the space is the invertibility of a Vandermonde matrix.
+* `norm_stereo_sub` is computed with the three coordinates, not through `2 - 2⟨ẑ,ŵ⟩`.
+* (6): no separate case for a repeated zero; numerator and denominator of (4) are those of (6) times the same positive constant.
+* The radial integral of `weylNorm_sq_eq_integral_plane` is reduced to the Beta integral by `s = r²/(1+r²)`; both integral formulas are computed with lower integrals.
+* Two public lemmas of `SolutionMap` are shared with `Weyl`: `integral_norm_sq_sum_exp` (mean over the angle) and `integral_pow_mul_one_sub_pow` (Beta integral).
+* No general fact of another module was needed beyond the statements of `Sphere` (`lintegral_sigma`, `sigma_height_eq`).
