@@ -49,6 +49,14 @@ instance isProbabilityMeasure_sigma : IsProbabilityMeasure sigma := by
   rw [sigma_eq, smul_apply, toSphere_univ, smul_eq_mul,
     ← ENNReal.ofReal_mul (by positivity), inv_mul_cancel₀ (by positivity), ENNReal.ofReal_one]
 
+/-- The third coordinate of `γ_h(θ)` is the height `h`. -/
+@[simp]
+theorem gamma_apply_two (h θ : ℝ) : gamma h θ 2 = h := rfl
+
+/-- The parametrization of a parallel is `2π`-periodic. -/
+theorem gamma_periodic (h : ℝ) : Function.Periodic (gamma h) (2 * Real.pi) := fun θ ↦ by
+  simp only [gamma, Real.cos_add_two_pi, Real.sin_add_two_pi]
+
 /-- The points of the parallels are in the sphere. -/
 theorem norm_gamma {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) (θ : ℝ) : ‖gamma h θ‖ = 1 := by
   have h1 : 0 ≤ 1 - h ^ 2 := by nlinarith [hh.1, hh.2]
@@ -57,11 +65,18 @@ theorem norm_gamma {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) (θ : ℝ) : ‖gamma
     Real.sq_sqrt h1]
   linear_combination (1 - h ^ 2) * Real.cos_sq_add_sin_sq θ
 
-private theorem sum_sq_sphere (p : S2) :
+/-- The squares of the coordinates of a point of the sphere add up to `1`. -/
+theorem sum_sq_sphere (p : S2) :
     (p : E3) 0 ^ 2 + (p : E3) 1 ^ 2 + (p : E3) 2 ^ 2 = 1 := by
   have := EuclideanSpace.real_norm_sq_eq (p : E3)
   rw [norm_eq_of_mem_sphere, Fin.sum_univ_three] at this
   rw [← this, one_pow]
+
+/-- A lower bound for the distance from `p` to a band holds on every parallel of the band. -/
+theorem le_norm_sub_gamma_of_band {p : E3} {a b m t : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1)
+    (hsep : ∀ q ∈ band a b, m ≤ ‖p - q‖) (ht : t ∈ Icc a b) (θ : ℝ) : m ≤ ‖p - gamma t θ‖ :=
+  hsep ⟨gamma t θ,
+    mem_sphere_zero_iff_norm.2 (norm_gamma ⟨ha.trans ht.1, ht.2.trans hb⟩ θ)⟩ ht
 
 /-- Every point of the sphere is in a parallel. -/
 theorem exists_eq_gamma (p : S2) : ∃ φ ∈ Ico 0 (2 * Real.pi), (p : E3) = gamma ((p : E3) 2) φ := by
@@ -103,6 +118,10 @@ theorem continuous_gamma : Continuous fun x : ℝ × ℝ ↦ gamma x.1 x.2 := by
   refine (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ ?_)
   fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val] <;>
     fun_prop
+
+/-- The distance from a point to `γ_h(θ)` is continuous in `θ`. -/
+theorem continuous_norm_sub_gamma (p : E3) (h : ℝ) : Continuous fun θ ↦ ‖p - gamma h θ‖ :=
+  (continuous_const.sub (continuous_gamma.comp (Continuous.prodMk_right h))).norm
 
 private theorem gamma_cos {θ : ℝ} (hθ : θ ∈ Ioo 0 Real.pi) (φ : ℝ) :
     gamma (Real.cos θ) φ = (sphPt φ θ : E3) := by
@@ -246,8 +265,7 @@ private theorem map_height_sigma : sigma.map (fun q : S2 ↦ (q : E3) 2) =
   have h : ∀ t : ℝ, ∫⁻ θ in Ioc 0 (2 * Real.pi), g (gamma t θ 2) =
       g t * ENNReal.ofReal (2 * Real.pi) := by
     intro t
-    have : ∀ θ, gamma t θ 2 = t := fun θ ↦ rfl
-    simp only [this, setLIntegral_const, Real.volume_Ioc, sub_zero]
+    simp only [gamma_apply_two, setLIntegral_const, Real.volume_Ioc, sub_zero]
   simp only [h]
   rw [lintegral_mul_const _ hg, mul_comm (∫⁻ t in Ioc (-1 : ℝ) 1, g t), ← mul_assoc,
     ← ENNReal.ofReal_mul (by positivity)]

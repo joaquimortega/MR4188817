@@ -6,6 +6,7 @@ Authors: Joaquim Ortega-Cerdà
 module
 
 public import OptimalCondition.Defs
+import TauCeti.Analysis.SpecialFunctions.Beta.Complex
 
 /-!
 # The solution map and the invariance of the Weyl norm (Section 1.1)
@@ -23,6 +24,38 @@ open scoped ENNReal Topology
 namespace OptimalCondition
 
 variable {N : ℕ}
+
+/-! ### Homogeneous polynomials and the Weyl norm -/
+
+/-- A homogeneous polynomial of degree `N` scales with the factor `c ^ N`. -/
+theorem homEval_smul (a : Fin (N + 1) → ℂ) (c : ℂ) (x : C2) :
+    homEval a (c • x) = c ^ N * homEval a x := by
+  simp only [homEval, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  have h : c ^ N = c ^ (i : ℕ) * c ^ (N - i) := by
+    rw [← pow_add]
+    congr 1
+    omega
+  simp only [PiLp.smul_apply, smul_eq_mul, mul_pow, h]
+  ring
+
+/-- A homogeneous polynomial is differentiable. -/
+theorem differentiable_homEval (a : Fin (N + 1) → ℂ) : Differentiable ℂ (homEval a) := by
+  unfold homEval
+  fun_prop
+
+/-- The derivative of a homogeneous polynomial along the line `ζ + s v`. -/
+theorem hasDerivAt_homEval_line (a : Fin (N + 1) → ℂ) (ζ v : C2) :
+    HasDerivAt (fun s : ℂ ↦ homEval a (ζ + s • v)) (fderiv ℂ (homEval a) ζ v) 0 := by
+  have h2 : HasDerivAt (fun s : ℂ ↦ ζ + s • v) v 0 := by
+    simpa using ((hasDerivAt_id (0 : ℂ)).smul_const v).const_add ζ
+  exact HasFDerivAt.comp_hasDerivAt (l := homEval a) (f := fun s : ℂ ↦ ζ + s • v) (0 : ℂ)
+    (by simpa using (differentiable_homEval a ζ).hasFDerivAt) h2
+
+/-- The square of the Weyl norm. -/
+theorem weylNorm_sq (a : Fin (N + 1) → ℂ) :
+    weylNorm a ^ 2 = ∑ i : Fin (N + 1), ((N.choose i : ℝ))⁻¹ * ‖a i‖ ^ 2 :=
+  Real.sq_sqrt (Finset.sum_nonneg fun _ _ ↦ by positivity)
 
 /-! ### The line orthogonal to a vector of `ℂ²` -/
 
@@ -130,11 +163,6 @@ private lemma exists_sum_kernel (a : Fin (N + 1) → ℂ) :
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   simp [kernel]
   ring
-
-/-- The square of the Weyl norm. -/
-private lemma weylNorm_sq (a : Fin (N + 1) → ℂ) :
-    weylNorm a ^ 2 = ∑ i : Fin (N + 1), ((N.choose i : ℝ))⁻¹ * ‖a i‖ ^ 2 :=
-  Real.sq_sqrt (Finset.sum_nonneg fun _ _ ↦ by positivity)
 
 /-- The reproducing property of the kernels, for a linear combination of them. -/
 private lemma weylNorm_sq_eq_sum_kernel {ι : Type*} [Fintype ι] {b : Fin (N + 1) → ℂ}
@@ -246,16 +274,7 @@ private lemma exists_hasStrictFDerivAt_line (a : Fin (N + 1) → ℂ) (ζ : C2) 
     exact h1.unique (h2 ▸ E.hasFDerivAt)
   · have h1 : HasFDerivAt (fun s ↦ Φ (a, s)) (f' ∘L .inr ℂ _ ℂ) 0 :=
       HasFDerivAt.comp (g := Φ) 0 hfd (hasFDerivAt_prodMk_right a 0)
-    have h2 : HasDerivAt (fun s : ℂ ↦ ζ + s • perp ζ) (perp ζ) 0 := by
-      simpa using ((hasDerivAt_id (0 : ℂ)).smul_const (perp ζ)).const_add ζ
-    have h3 : HasFDerivAt (homEval a) (fderiv ℂ (homEval a) ζ) ζ := by
-      refine DifferentiableAt.hasFDerivAt ?_
-      unfold homEval
-      fun_prop
-    have h4 : HasDerivAt (fun s ↦ Φ (a, s)) (fderiv ℂ (homEval a) ζ (perp ζ)) 0 :=
-      HasFDerivAt.comp_hasDerivAt (l := homEval a) (f := fun s : ℂ ↦ ζ + s • perp ζ) (0 : ℂ)
-        (by simpa using h3) h2
-    exact h1.hasDerivAt.unique h4
+    exact h1.hasDerivAt.unique (hasDerivAt_homEval_line a ζ (perp ζ))
 
 /-- (2) **The solution map.** Let `ζ ≠ 0` be a zero of the polynomial with coefficients `a`, and
 suppose that `Dg(ζ)` does not vanish on `ζ^⊥`. The points of the projective line near `ζ` are
@@ -371,60 +390,31 @@ theorem exists_homEval_comp (U : C2 →ₗ[ℂ] C2) (a : Fin (N + 1) → ℂ) :
 theorem integral_norm_sq_sum_exp (c : Fin (N + 1) → ℂ) (t : ℝ) :
     ∫ θ in t..t + 2 * Real.pi, ‖∑ i : Fin (N + 1), c i * Complex.exp (θ * Complex.I) ^ (i : ℕ)‖ ^ 2
       = 2 * Real.pi * ∑ i, ‖c i‖ ^ 2 := by
-  have horth (i j : Fin (N + 1)) :
-      ∫ θ : ℝ in t..t + 2 * Real.pi, Complex.exp ((((i : ℕ) : ℂ) - (j : ℕ)) * Complex.I * θ) =
-        if i = j then 2 * (Real.pi : ℂ) else 0 := by
-    split_ifs with h
-    · simp [h]
-    have h0 : (((i : ℕ) : ℂ) - (j : ℕ)) * Complex.I ≠ 0 := by
-      refine mul_ne_zero (sub_ne_zero.2 fun h' ↦ h ?_) Complex.I_ne_zero
-      exact Fin.val_injective (Nat.cast_injective h')
-    rw [integral_exp_mul_complex h0, div_eq_zero_iff]
-    left
-    have : (((i : ℕ) : ℂ) - (j : ℕ)) * Complex.I * ((t + 2 * Real.pi : ℝ) : ℂ) =
-        (((i : ℕ) : ℂ) - (j : ℕ)) * Complex.I * (t : ℂ) +
-          (((i : ℕ) : ℤ) - ((j : ℕ) : ℤ) : ℤ) * (2 * Real.pi * Complex.I) := by
-      push_cast
-      ring
-    rw [this, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one, sub_self]
-  have hpt (θ : ℝ) :
-      ((‖∑ i : Fin (N + 1), c i * Complex.exp (θ * Complex.I) ^ (i : ℕ)‖ ^ 2 : ℝ) : ℂ) =
-        ∑ i : Fin (N + 1), ∑ j : Fin (N + 1), c i * starRingEnd ℂ (c j) *
-          Complex.exp ((((i : ℕ) : ℂ) - (j : ℕ)) * Complex.I * θ) := by
-    rw [Complex.ofReal_pow, ← Complex.mul_conj', map_sum, Finset.sum_mul_sum]
-    refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [map_mul, map_pow, ← Complex.exp_conj, ← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul,
-      mul_mul_mul_comm, ← Complex.exp_add]
-    congr 2
-    rw [map_mul, Complex.conj_ofReal, Complex.conj_I]
-    ring
-  apply Complex.ofReal_injective
-  rw [← intervalIntegral.integral_ofReal]
-  simp only [hpt]
-  rw [intervalIntegral.integral_finsetSum fun i _ ↦ Continuous.intervalIntegrable (by fun_prop) _ _]
-  push_cast
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ ↦ ?_
-  rw [intervalIntegral.integral_finsetSum fun j _ ↦ Continuous.intervalIntegrable (by fun_prop) _ _]
-  simp only [intervalIntegral.integral_const_mul, horth, mul_ite, mul_zero, Finset.sum_ite_eq,
-    Finset.mem_univ, ite_true, Complex.mul_conj']
-  ring
+  set p := Polynomial.ofFn (N + 1) c with hp
+  have heval (z : ℂ) : p.eval z = ∑ i : Fin (N + 1), c i * z ^ (i : ℕ) := by
+    simp [hp, Polynomial.ofFn_eq_sum_monomial, Polynomial.eval_finsetSum,
+      Polynomial.eval_monomial]
+  have hsum : ∑ i, ‖c i‖ ^ 2 = ∑ n ∈ p.support, ‖p.coeff n‖ ^ 2 := by
+    change _ = p.sum fun _ a ↦ ‖a‖ ^ 2
+    rw [p.sum_over_range' (by simp) (N + 1) (Polynomial.ofFn_natDegree_lt (by omega) c),
+      ← Fin.sum_univ_eq_sum_range]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [hp, Polynomial.ofFn_coeff_eq_val_of_lt c i.isLt]
+  have hper := ((periodic_circleMap 0 1).comp fun z ↦ ‖p.eval z‖ ^ 2).intervalIntegral_add_eq t 0
+  rw [zero_add] at hper
+  rw [hsum, p.sum_sq_norm_coeff_eq_circleAverage, Real.circleAverage_def, smul_eq_mul,
+    mul_inv_cancel_left₀ Real.two_pi_pos.ne']
+  refine Eq.trans ?_ hper
+  refine intervalIntegral.integral_congr fun θ _ ↦ ?_
+  simp [heval, circleMap_zero]
 
 /-- The Beta integral `∫₀¹ sⁱ (1-s)^{N-i} ds = 1 / ((N+1) (N choose i))`. -/
 theorem integral_pow_mul_one_sub_pow {i : ℕ} (hi : i ≤ N) :
     ∫ s in (0 : ℝ)..1, s ^ i * (1 - s) ^ (N - i) = (((N : ℝ) + 1) * N.choose i)⁻¹ := by
-  have h := Complex.betaIntegral_eq_Gamma_mul_div ((i : ℂ) + 1) (((N - i : ℕ) : ℂ) + 1)
-    (by simp only [Complex.add_re, Complex.natCast_re, Complex.one_re]; positivity)
-    (by simp only [Complex.add_re, Complex.natCast_re, Complex.one_re]; positivity)
-  have hsum : (i : ℂ) + 1 + (((N - i : ℕ) : ℂ) + 1) = ((N + 1 : ℕ) : ℂ) + 1 := by
-    rw [Nat.cast_sub hi]
-    push_cast
-    ring
-  rw [hsum, Complex.Gamma_nat_eq_factorial, Complex.Gamma_nat_eq_factorial,
-    Complex.Gamma_nat_eq_factorial, Complex.betaIntegral] at h
+  have h := Complex.integral_pow_mul_one_sub_pow i (N - i)
+  rw [Nat.add_sub_cancel' hi] at h
   apply Complex.ofReal_injective
   rw [← intervalIntegral.integral_ofReal]
-  simp only [add_sub_cancel_right, Complex.cpow_natCast] at h
   push_cast
   rw [h, Nat.cast_choose ℂ hi, Nat.factorial_succ]
   have h1 : ((N.factorial : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 N.factorial_ne_zero

@@ -26,5 +26,5 @@ The written arguments are followed. Small differences:
 * `norm_stereo_sub` is computed with the three coordinates, not through `2 - 2⟨ẑ,ŵ⟩`.
 * (6): no separate case for a repeated zero; numerator and denominator of (4) are those of (6) times the same positive constant.
 * The radial integral of `weylNorm_sq_eq_integral_plane` is reduced to the Beta integral by `s = r²/(1+r²)`; both integral formulas are computed with lower integrals.
-* Two public lemmas of `SolutionMap` are shared with `Weyl`: `integral_norm_sq_sum_exp` (mean over the angle) and `integral_pow_mul_one_sub_pow` (Beta integral).
+* `SolutionMap` holds the lemmas shared with `Weyl`: `homEval_smul`, `differentiable_homEval`, `hasDerivAt_homEval_line`, `weylNorm_sq`, `integral_norm_sq_sum_exp` (mean over the angle, from Parseval's identity `Polynomial.sum_sq_norm_coeff_eq_circleAverage`) and `integral_pow_mul_one_sub_pow` (Beta integral, from `Complex.integral_pow_mul_one_sub_pow` of Tau Ceti).
 * No general fact of another module was needed beyond the statements of `Sphere` (`lintegral_sigma`, `sigma_height_eq`).

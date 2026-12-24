@@ -14,7 +14,7 @@ public import OptimalCondition.PointsToParallel
 paper the parallel is one of those of `𝒫_N`; only this comparison is used, and Lemma 6.4
 needs only the lower bound for `A`. Lemma 6.3 is proved for
 every parallel at distance at most `K/√N` of `p`, and not only for the parallel that contains the
-point of `𝒫_N` closest to `p`: this is needed in the proof of Theorem 1.11 (see `NOTEBOOK.md`).
+point of `𝒫_N` closest to `p`: the proof of Theorem 1.11 needs it in this generality.
 -/
 
 public section
@@ -741,7 +741,7 @@ theorem lemma6_4 {K δ : ℝ} (hK : 0 < K) (hδ : 0 < δ) : ∃ K' : ℝ, 0 < K'
     have e : δ * (u + v) / (2 * √N) = δ / √N * (u + v) / 2 := by ring
     linarith
   have hgc : Continuous g :=
-    (continuous_const.sub (continuous_gamma.comp (Continuous.prodMk_right h))).norm
+    continuous_norm_sub_gamma (p : E3) h
   have hi : ∀ n : ℕ, IntervalIntegrable (fun θ ↦ 1 / g θ ^ n) volume 0 (2 * Real.pi) := fun n ↦
     (continuous_const.div (hgc.pow n) fun θ ↦ (pow_pos (hg0 θ) n).ne').intervalIntegrable _ _
   have hinv : ∀ θ, 1 / g θ ≤ √N / δ := by

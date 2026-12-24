@@ -1,4 +1,4 @@
-# B. The sphere and its parallels — `Sphere`, `Parallel`
+# B. The sphere and its parallels — `SphereCoordinates`, `Sphere`, `Parallel`
 
 ## `Sphere`
 **Cylindrical coordinates** (`lintegral_sigma`). `../MR2726443/FeketeSphere/SphereTwo/Coordinates.lean` proves `∫ g dσ_surface = ∫_{-π}^{π}∫_0^π g(sphPt φ θ) sin θ dθ dφ` for `toSphere` (`lintegral_surface_two`) and the area `4π`. Copy only `sphPt`, `lintegral_three`, `lintegral_plane`, `lintegral_halfPlane`, `lintegral_eq_lintegral_sphPt`, `lintegral_surface_two` (the file itself imports a long chain, `FeketeSphere.CapMeasure`) and `measurePreserving_sphereMap` of `Sphere/Surface.lean`, to `OptimalCondition/SphereCoordinates.lean`, with `TauCeti.MeasureTheory.Constructions.HaarToSphere` as import and `volume.toSphere` in place of `surface 2`; provenance line, `VENDORED.md`, then substitute `t = cos θ` (`lintegral_image_eq_lintegral_abs_deriv_mul` on `Ioo 0 π`, `cos` is injective with derivative `-sin θ`, `√(1-t²) = sin θ`), and shift the longitude by the period (`f(gamma t ·)` is `2π`-periodic). Tonelli to exchange `φ` and `t` (measurability from `continuous_gamma`).
@@ -40,4 +40,6 @@ In Lean it is easier to compute with the real functions `G`, `sin`, `cos` than w
 * `OptimalCondition/SphereCoordinates.lean` is the copy of the spherical coordinates (see `VENDORED.md`).
 * In `lintegral_sigma` the longitude is shifted from `(-π, π)` to `(0, 2π]` with `IsAddFundamentalDomain.setLIntegral_eq`.
 * `σ(𝕊²)` is normalized with `Measure.toSphere_apply_univ` and the volume of the ball, not with the area from the coordinates.
+* Lemma 5.3 uses `TauCeti.circleAverage_log_norm_sub_const_eq_log_max` for the mean of `log |z - a|` on a circle.
+* `Sphere` holds the facts on `gamma` used by the later modules: `gamma_apply_two`, `gamma_periodic`, `continuous_norm_sub_gamma`, `le_norm_sub_gamma_of_band`, and `sum_sq_sphere`.
 * `setIntegral_band` uses the private lemma `map_val_sigma` (`σ`, seen in `ℝ³`, is the image of `dt dθ / 4π`) and `integral_prod`.

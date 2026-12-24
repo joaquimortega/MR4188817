@@ -21,10 +21,6 @@ open scoped ENNReal Polynomial
 
 namespace OptimalCondition
 
-/-- A continuous function on the sphere is integrable. -/
-private lemma integrable_sphere {f : S2 → ℝ} (hf : Continuous f) : Integrable f sigma :=
-  hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
-
 /-- `⟨x, y⟩ⁿ` as a sum of products of functions of `x` and of `y`. -/
 private lemma inner_pow_eq_sum (x y : E3) (n : ℕ) :
     inner ℝ x y ^ n = ∑ s : Fin n → Fin 3, (∏ l, x (s l)) * ∏ l, y (s l) := by
@@ -48,7 +44,8 @@ private lemma moment_le {N : ℕ} (x : Fin N → S2) (n : ℕ) :
     simp_rw [hφ, ← inner_pow_eq_sum]
     exact integral_inner_sigma p (g := fun t ↦ t ^ n) (by fun_prop)
   have hmom' (p : S2) : ∑ s, φ s p * B s = m := by
-    rw [← hmom p, integral_finsetSum _ fun s _ ↦ (integrable_sphere (hc s)).const_mul _]
+    rw [← hmom p, integral_finsetSum _ fun s _ ↦
+      ((hc s).integrable_of_hasCompactSupport (.of_compactSpace _)).const_mul _]
     simp_rw [integral_const_mul, B]
   have hAA : ∑ s, A s ^ 2 = ∑ i, ∑ j, inner ℝ (x i : E3) (x j : E3) ^ n := by
     simp_rw [inner_pow_eq_sum, sq, A, Finset.sum_mul_sum]
@@ -62,7 +59,8 @@ private lemma moment_le {N : ℕ} (x : Fin N → S2) (n : ℕ) :
     have h1 (s) : B s ^ 2 = ∫ y : S2, φ s y * B s ∂sigma := by
       rw [integral_mul_const, sq]
     simp_rw [h1]
-    rw [← integral_finsetSum _ fun s _ ↦ (integrable_sphere (hc s)).mul_const _]
+    rw [← integral_finsetSum _ fun s _ ↦
+      ((hc s).integrable_of_hasCompactSupport (.of_compactSpace _)).mul_const _]
     simp [hmom']
   have h0 : 0 ≤ ∑ s, (A s - N * B s) ^ 2 := Finset.sum_nonneg fun s _ ↦ sq_nonneg _
   have h2 : ∑ s, (A s - N * B s) ^ 2 =
@@ -384,11 +382,12 @@ theorem exp_le_integral_prod {N : ℕ} (x : Fin N → S2) :
     rw [two_mul, Real.exp_add, Real.exp_log this, sq]
   have hJ := convexOn_exp.map_integral_le (μ := sigma) (f := f) Real.continuous_exp.continuousOn
     isClosed_univ (.of_forall fun _ ↦ mem_univ _) hfi
-    ((integrable_sphere (continuous_prod_sq x)).congr hae.symm)
+    (((continuous_prod_sq x).integrable_of_hasCompactSupport (.of_compactSpace _)).congr
+      hae.symm)
   rwa [hint, integral_congr_ae hae] at hJ
 
 /-- The energy in terms of the products of the distances. -/
-private lemma logEnergy_eq_sum_log_prod {N : ℕ} {x : Fin N → S2} (hx : Function.Injective x) :
+theorem logEnergy_eq_sum_log_prod {N : ℕ} {x : Fin N → S2} (hx : Function.Injective x) :
     logEnergy x = ∑ i, -Real.log (∏ j with j ≠ i, ‖(x i : E3) - x j‖) := by
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [Real.log_prod, ← Finset.sum_neg_distrib]
@@ -588,8 +587,9 @@ theorem theorem1_4 {N : ℕ} (c : ℝ) (z : Fin N → ℂ) (hz : Function.Inject
   set R := ∫ p : S2, ∏ j, ‖(p : E3) - x j‖ ^ 2 ∂sigma
   have hR : R ≤ (N : ℝ) ^ c * S ^ 2 * 2 := by
     rw [← h2, ← integral_const_mul]
-    exact integral_mono_ae (integrable_sphere (continuous_prod_sq x))
-      (integrable_sphere (by fun_prop)) hpt
+    exact integral_mono_ae
+      ((continuous_prod_sq x).integrable_of_hasCompactSupport (.of_compactSpace _))
+      (Continuous.integrable_of_hasCompactSupport (by fun_prop) (.of_compactSpace _)) hpt
   rw [← ENNReal.ofReal_div_of_pos hS]
   refine ENNReal.ofReal_le_ofReal ?_
   rw [div_le_iff₀ hS]

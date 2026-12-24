@@ -5,11 +5,16 @@ Authors: Joaquim Ortega-Cerdà
 -/
 module
 
-public import OptimalCondition.Bands
+import OptimalCondition.Bands
 public import OptimalCondition.Configuration
 
 /-!
 # From bands to parallels (Proposition 6.1)
+
+The integral `∫ log |p - q| dσ(q)` is split into the bands `B_j`. On each band it is compared, by
+Lemmas 5.5, 5.6 and 6.2, with the mean values of `log |p - q|` over the parallels of the band
+weighted by their numbers of points (`parallelSum`). The sum of the errors is bounded uniformly in
+`N` and `p`.
 -/
 
 @[expose] public noncomputable section
@@ -42,21 +47,12 @@ private theorem sum_edge {n : ℕ} (s f : ℕ → ℝ) (hn : 1 ≤ n) (h1 : s 1 
     rw [Finset.sum_Icc_succ_top (by omega), hlast, zero_mul, add_zero]
   simp only [Nat.add_sub_cancel, add_mul, mul_add, Finset.sum_add_distrib, A, B, add_comm]
 
-/-- `∑_{j=1}^{n} 1/j² ≤ 2`. -/
-private theorem sum_one_div_sq_le (n : ℕ) : ∑ j ∈ Finset.Icc 1 n, 1 / (j : ℝ) ^ 2 ≤ 2 := by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp
-  have h := sum_Ioc_inv_sq_le_sub (α := ℝ) one_ne_zero hn
-  have e : Finset.Icc 1 n = insert 1 (Finset.Ioc 1 n) := by
-    ext j; simp only [Finset.mem_insert, Finset.mem_Icc, Finset.mem_Ioc]; omega
-  have : (0 : ℝ) ≤ (n : ℝ)⁻¹ := by positivity
-  rw [e, Finset.sum_insert Finset.left_notMem_Ioc]
-  simp only [one_div, Nat.cast_one, one_pow, inv_one] at h ⊢
-  linarith
-
 /-- The sum of `1/min(j, 2M-j)²` is bounded. -/
 private theorem sum_one_div_min_sq_le (M : ℕ) :
     ∑ j ∈ Finset.Icc 2 (2 * M - 2), 1 / ((min j (2 * M - j) : ℕ) : ℝ) ^ 2 ≤ 4 := by
+  have hsq (n : ℕ) : ∑ j ∈ Finset.Icc 1 n, 1 / (j : ℝ) ^ 2 ≤ 2 := by
+    rw [show Finset.Icc 1 n = Finset.Ioo 0 (n + 1) by ext; simp; omega]
+    simpa using sum_Ioo_inv_sq_le (α := ℝ) 0 (n + 1)
   set S := Finset.Icc 1 (2 * M - 1) with hS
   have h1 : ∑ j ∈ Finset.Icc 2 (2 * M - 2), 1 / ((min j (2 * M - j) : ℕ) : ℝ) ^ 2 ≤
       ∑ j ∈ S, (1 / (j : ℝ) ^ 2 + 1 / ((2 * M - j : ℕ) : ℝ) ^ 2) := by
@@ -73,7 +69,7 @@ private theorem sum_one_div_min_sq_le (M : ℕ) :
       simp only [hS, Finset.mem_Icc] at hj ⊢
       omega
   rw [Finset.sum_add_distrib, h2] at h1
-  linarith [sum_one_div_sq_le (2 * M - 1)]
+  linarith [hsq (2 * M - 1)]
 
 /-- The error of the band `B_j`. -/
 private def bandError (N M : ℕ) (r : ℕ → ℕ) (p : S2) (j : ℕ) : ℝ :=
@@ -83,10 +79,6 @@ private def bandError (N M : ℕ) (r : ℕ → ℕ) (p : S2) (j : ℕ) : ℝ :=
     symmR M r j * (1 / ((symmR M r j : ℝ) / N) *
       ∫ w in band (heightH N (symmR M r) j) (heightH N (symmR M r) (j - 1)),
         Real.log ‖(p : E3) - w‖ ∂sigma)
-
-private theorem six_mul_sixth_le (M : ℕ) (r : ℕ → ℕ) (j : ℕ) : 6 * sixth M r j ≤ symmR M r j := by
-  rw [sixth]
-  split_ifs <;> omega
 
 /-- `S_N - N ∫ log |p - q| dσ(q)` is the sum of the errors of the bands. -/
 private theorem parallelSum_sub_eq {C₁ C₂ : ℝ} (hC₁ : 0 < C₁) {N M : ℕ} {r : ℕ → ℕ}

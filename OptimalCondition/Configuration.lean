@@ -155,7 +155,8 @@ private theorem Admissible.sum_symmR_add (h : Admissible C₁ C₂ N M r) {j : �
     rw [Finset.sum_Icc_succ_top (Nat.le_add_left 1 j)]
     omega
 
-private theorem Admissible.heightH_symm' (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C₁) {j : ℕ}
+/-- `H_{2M-1-j} = -H_j`. -/
+theorem Admissible.heightH_symm (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C₁) {j : ℕ}
     (h2 : j ≤ 2 * M - 1) :
     heightH N (symmR M r) (2 * M - 1 - j) = -heightH N (symmR M r) j := by
   have hN : (N : ℝ) ≠ 0 := by
@@ -175,15 +176,9 @@ theorem Admissible.heighth_symm (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C�
     heighth N (symmR M r) (2 * M - j) = -heighth N (symmR M r) j := by
   have a : 2 * M - j = 2 * M - 1 - (j - 1) := by omega
   have b : 2 * M - j - 1 = 2 * M - 1 - j := by omega
-  rw [heighth_eq_mid (by omega : 1 ≤ 2 * M - j), heighth_eq_mid h1, b, h.heightH_symm' hC₁ h2, a,
-    h.heightH_symm' hC₁ (by omega)]
+  rw [heighth_eq_mid (by omega : 1 ≤ 2 * M - j), heighth_eq_mid h1, b, h.heightH_symm hC₁ h2, a,
+    h.heightH_symm hC₁ (by omega)]
   ring
-
-/-- `H_{2M-1-j} = -H_j`. -/
-theorem Admissible.heightH_symm (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C₁) {j : ℕ}
-    (h2 : j ≤ 2 * M - 1) :
-    heightH N (symmR M r) (2 * M - 1 - j) = -heightH N (symmR M r) j := by
-  exact h.heightH_symm' hC₁ h2
 
 /-- (12) for the heights `h_j`, `1 ≤ j ≤ M`. -/
 theorem Admissible.heighth_bounds (h : Admissible C₁ C₂ N M r) {j : ℕ}
@@ -272,12 +267,14 @@ private theorem Admissible.heightH_anti (h : Admissible C₁ C₂ N M r) (hC₁ 
   · exact le_rfl
   · exact (h.heightH_lt hC₁ hlt h2).le
 
-private theorem Admissible.heightH_last (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C₁) :
+/-- `H_{2M-1} = -1`. -/
+theorem Admissible.heightH_last (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C₁) :
     heightH N (symmR M r) (2 * M - 1) = -1 := by
   have := h.heightH_symm hC₁ (j := 0) (Nat.zero_le _)
   rwa [Nat.sub_zero, heightH_zero] at this
 
-private theorem Admissible.heightH_mem_Icc (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C₁) {j : ℕ}
+/-- The heights `H_j`, `0 ≤ j ≤ 2M - 1`, are in `[-1, 1]`. -/
+theorem Admissible.heightH_mem_Icc (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C₁) {j : ℕ}
     (h2 : j ≤ 2 * M - 1) : heightH N (symmR M r) j ∈ Icc (-1 : ℝ) 1 := by
   constructor
   · rw [← h.heightH_last hC₁]
@@ -772,7 +769,8 @@ theorem nEdge_symm (r : ℕ → ℕ) {j : ℕ} (h1 : 1 ≤ j) (h2 : j ≤ 2 * M 
   have b : 2 * M - (j + 1) + 1 = 2 * M - j := by omega
   rw [nEdge, a, b, sixth_symm r (by omega) (by omega), sixth_symm r h1 (by omega), nEdge, add_comm]
 
-private theorem six_mul_sixth_le (M : ℕ) (r : ℕ → ℕ) (j : ℕ) : 6 * sixth M r j ≤ symmR M r j := by
+/-- `6 q_j ≤ r_j`, where `q_j` is the number of points on each arc (`sixth`). -/
+theorem six_mul_sixth_le (M : ℕ) (r : ℕ → ℕ) (j : ℕ) : 6 * sixth M r j ≤ symmR M r j := by
   unfold sixth
   split_ifs <;> omega
 
@@ -1032,21 +1030,19 @@ theorem exists_separation_bands (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ c : ℝ, 0
     (by rw [← ep, ← eq])))
   exact parDist_mono (height_mem q).1 (hq.2.trans (c.trans b.1.le)) b.2.le hp.1 (height_mem p).2
 
-private theorem gamma_height (x θ : ℝ) : gamma x θ 2 = x := by
-  simp [gamma]
-
-private theorem mem_points {α β : ℕ → ℝ} {q : E3} (hq : q ∈ points N M r α β) :
+/-- A point of `𝒫_N` is one of the points `γ` of a parallel of one of the two kinds. -/
+theorem mem_points_iff {α β : ℕ → ℝ} {q : E3} : q ∈ points N M r α β ↔
     (∃ j ∈ Finset.Icc 1 (2 * M - 1), ∃ i < nMid M r j,
       gamma (heighth N (symmR M r) j) (α j + 2 * Real.pi * i / nMid M r j) = q) ∨
     ∃ j ∈ Finset.Icc 1 (2 * M - 2), ∃ i < nEdge M r j,
       gamma (heightH N (symmR M r) j) (β j + 2 * Real.pi * i / nEdge M r j) = q := by
-  simpa only [points, circlePts, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
-    Finset.mem_range] using hq
+  simp only [points, circlePts, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
+    Finset.mem_range]
 
 /-- The points of `𝒫_N` are in the sphere. -/
 theorem Admissible.norm_of_mem_points (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C₁) {α β : ℕ → ℝ}
     {q : E3} (hq : q ∈ points N M r α β) : ‖q‖ = 1 := by
-  rcases mem_points hq with ⟨j, hj, i, -, rfl⟩ | ⟨j, hj, i, -, rfl⟩ <;>
+  rcases mem_points_iff.1 hq with ⟨j, hj, i, -, rfl⟩ | ⟨j, hj, i, -, rfl⟩ <;>
     rw [Finset.mem_Icc] at hj
   · exact norm_gamma (Ioo_subset_Icc_self (h.heighth_mem hC₁ hj.1 hj.2)) _
   · exact norm_gamma (Ioo_subset_Icc_self (h.heightH_mem hC₁ hj.1 hj.2)) _
@@ -1105,7 +1101,7 @@ theorem Admissible.sum_points (h : Admissible C₁ C₂ N M r) (hC₁ : 0 < C₁
     intro x a n q hq
     classical
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hq
-    exact gamma_height _ _
+    exact gamma_apply_two _ _
   have disj : ∀ (x y a b : ℝ) (n m : ℕ), x ≠ y →
       Disjoint (circlePts x n a) (circlePts y m b) := fun x y a b n m hxy ↦
     Finset.disjoint_left.2 fun q hx hy ↦ hxy ((height _ _ _ q hx).symm.trans (height _ _ _ q hy))
@@ -1175,8 +1171,8 @@ theorem points_separated (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ c : ℝ, 0 < c �
   have far : ∀ x y φ θ : ℝ, x ∈ Icc (-1 : ℝ) 1 → y ∈ Icc (-1 : ℝ) 1 → c2 / √N ≤ parDist x y →
       min c1 c2 / √N ≤ ‖gamma x φ - gamma y θ‖ := fun x y φ θ hx hy hxy ↦
     m2.trans (hxy.trans (parDist_le hx hy φ θ))
-  rcases mem_points hp with ⟨j, hj, i, hi, rfl⟩ | ⟨j, hj, i, hi, rfl⟩ <;>
-    rcases mem_points hq with ⟨k, hk, l, hl, rfl⟩ | ⟨k, hk, l, hl, rfl⟩
+  rcases mem_points_iff.1 hp with ⟨j, hj, i, hi, rfl⟩ | ⟨j, hj, i, hi, rfl⟩ <;>
+    rcases mem_points_iff.1 hq with ⟨k, hk, l, hl, rfl⟩ | ⟨k, hk, l, hl, rfl⟩
   · rcases eq_or_ne j k with rfl | hjk
     · have hil : i ≠ l := by rintro rfl; exact hpq rfl
       exact m1.trans ((sep1 N M r h (α j)).1 j hj i hi l hl hil)

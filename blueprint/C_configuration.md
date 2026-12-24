@@ -28,4 +28,4 @@ Bands: `c ≥ H_ℓ`, `q₂ ≤ H_{j-1} ≤ H_{ℓ+1}` if `j ≥ ℓ+2`; `parDis
 * All the estimates of `1 - h_j²`, `1 - H_j²` and `1 - t²` come from one theorem with the explicit constant `2/C₁ + 16 max(C₂, C₁)` (`Admissible.one_sub_sq_const`); Lemmas 4.2, 4.3 and the counts use it.
 * Third part of `exists_one_sub_sq_bounds`: for `j < M` one has `H_j ≥ 0`, also for `j = 1`, so the separate argument for `j = 1` is not needed.
 * Lemma 4.3, lower bound: in all the cases there is `t` in the band `B_j` with `t² ≤ x h_j`, so `1 - x h_j ≤ 1 - t²`; the case `j = M` (`h_M = 0`) is included.
-* Statement: the hypothesis `h2 : j ≤ 2 * M - 1` of `symmR_symm` is not needed (for `j ≥ 2M` both sides are `r 0`), hence the linter warns. The statement is left as it is.
+* `heightH_last`, `heightH_mem_Icc`, `six_mul_sixth_le` and `mem_points_iff` are public and used by the later modules.

@@ -18,4 +18,5 @@ It is convenient to prove first the claim as a lemma for one parallel (height `x
 
 ## Implementation notes
 * The parallels of both kinds are indexed by one disjoint sum (`parIndex`), so the claim for one parallel is used once.
+* The sum over the parallels other than the one of `q₀` is bounded in `abs_sum_erase_parIndex_le`.
 * In the claim, the lower bound for `|p-q₁|` uses `points_separated` (the points `q₁ ≠ q₀` of `𝒫_N`). The claim is `abs_sum_log_sub_le`; the splitting of the sum is `sum_split`.

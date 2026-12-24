@@ -6,12 +6,12 @@ Authors: Joaquim Ortega-Cerdà
 module
 
 public import OptimalCondition.Defs
-public import TauCeti.MeasureTheory.Constructions.HaarToSphere
+import TauCeti.MeasureTheory.Constructions.HaarToSphere
 
 /-!
 # Spherical coordinates in `𝕊²`
 
-`∫ g dσ = ∫_{-π}^{π} ∫_0^π g(φ, θ) sin θ dθ dφ` for the (not normalized) surface measure
+`∫_{𝕊²} g = ∫_{-π}^{π} ∫_0^π g(φ, θ) sin θ dθ dφ` for the (not normalized) surface measure
 (`lintegral_toSphere_sphPt`), and the invariance of this measure under linear isometries.
 
 Copied from https://github.com/joaquimortega/MR2726443, commit
@@ -159,7 +159,7 @@ private theorem lintegral_eq_lintegral_sphPt {F : EuclideanSpace ℝ (Fin 3) →
   simp only [hpt]
   rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top]
 
-/-- **Integration in spherical coordinates**: `∫ g dσ = ∫_{-π}^{π} ∫_0^π g(φ, θ) sin θ dθ dφ`.
+/-- **Integration in spherical coordinates**: `∫_{𝕊²} g = ∫_{-π}^{π} ∫_0^π g(φ, θ) sin θ dθ dφ`.
 -/
 theorem lintegral_toSphere_sphPt {g : S2 → ℝ≥0∞} (hg : Measurable g) :
     ∫⁻ u, g u ∂(volume : Measure E3).toSphere =

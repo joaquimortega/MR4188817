@@ -10,6 +10,10 @@ public import OptimalCondition.Quadrature
 
 /-!
 # Comparison of the finite sum with the integral along the parallel (Lemma 5.2)
+
+`A` equidistributed points of `Q_h`: the difference between the sum of `log |p - qᵢ|` and
+`A f_p(h)` is bounded by integrals along the parallel of powers of `|p - q|⁻¹`, and these are
+comparable to mean values over a thin band that contains the parallel.
 -/
 
 public section
@@ -17,10 +21,6 @@ public section
 open MeasureTheory Set
 
 namespace OptimalCondition
-
-/-- `γ_h` has period `2π`. -/
-private lemma gamma_periodic (h : ℝ) : Function.Periodic (gamma h) (2 * Real.pi) := fun θ ↦ by
-  simp [gamma, Real.cos_add_two_pi, Real.sin_add_two_pi]
 
 /-- The integrals over `A` adjacent arcs of angle `2π/A` add up to the integral over a period. -/
 private lemma sum_integral_arcs {f : ℝ → ℝ} (hf : Function.Periodic f (2 * Real.pi))
@@ -84,7 +84,7 @@ private lemma abs_deriv_three_le_arc {δ : ℝ} (hδ : 0 < δ) (p : S2) {h : ℝ
     have : 0 ≤ 2 * Real.pi / A := by positivity
     linarith
   have hgc : Continuous g :=
-    (continuous_const.sub (continuous_gamma.comp (Continuous.prodMk_right h))).norm
+    continuous_norm_sub_gamma (p : E3) h
   have hwc : Continuous w :=
     (continuous_const.div hgc fun θ ↦ (hpos θ).ne').add
       (continuous_const.div (hgc.pow 3) fun θ ↦ (pow_pos (hpos θ) 3).ne')
@@ -215,7 +215,7 @@ theorem lemma5_2 {δ : ℝ} (hδ : 0 < δ) : ∃ K : ℝ, 0 < K ∧ ∀ (p : S2)
   set w : ℝ → ℝ := fun θ ↦ √(1 - h ^ 2) / ‖(p : E3) - gamma h θ‖ +
     bigR ((p : E3) 2) h / ‖(p : E3) - gamma h θ‖ ^ 3 with hw
   have hgc : Continuous fun θ ↦ ‖(p : E3) - gamma h θ‖ :=
-    (continuous_const.sub (continuous_gamma.comp (Continuous.prodMk_right h))).norm
+    continuous_norm_sub_gamma (p : E3) h
   have hc1 : Continuous fun θ ↦ 1 / ‖(p : E3) - gamma h θ‖ :=
     continuous_const.div hgc fun θ ↦ (hpos θ).ne'
   have hc3 : Continuous fun θ ↦ 1 / ‖(p : E3) - gamma h θ‖ ^ 3 :=
@@ -353,12 +353,8 @@ theorem lemma5_2_band {δ K₀ : ℝ} (hδ : 0 < δ) (hK₀ : 0 < K₀) (s : ℕ
   have hm0 : 0 < m := by positivity
   have hmem : ∀ t ∈ Icc a b, t ∈ Icc (-1 : ℝ) 1 := fun t ht ↦
     ⟨ha.trans ht.1, ht.2.trans hb⟩
-  have hlow : ∀ t ∈ Icc a b, ∀ θ, m ≤ ‖(p : E3) - gamma t θ‖ := by
-    intro t ht θ
-    let q : S2 := ⟨gamma t θ, mem_sphere_zero_iff_norm.2 (norm_gamma (hmem t ht) θ)⟩
-    have e : (q : E3) 2 = t := by simp [q, gamma]
-    have hq : q ∈ band a b := show (q : E3) 2 ∈ Icc a b from e.symm ▸ ht
-    exact hsep q hq
+  have hlow : ∀ t ∈ Icc a b, ∀ θ, m ≤ ‖(p : E3) - gamma t θ‖ := fun t ht θ ↦
+    le_norm_sub_gamma_of_band ha hb hsep ht θ
   have hwidth' : b - a ≤ K₀ * v ^ 2 / A := by rwa [hv2]
   have hcomp : ∀ t ∈ Icc a b, ∀ θ,
       1 / ‖(p : E3) - gamma h θ‖ ^ s ≤ L ^ s * (1 / ‖(p : E3) - gamma t θ‖ ^ s) ∧

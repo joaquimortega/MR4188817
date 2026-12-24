@@ -5,12 +5,17 @@ Authors: Joaquim Ortega-Cerdà
 -/
 module
 
-public import OptimalCondition.BandsToParallels
-public import OptimalCondition.Near
+import OptimalCondition.BandsToParallels
+import OptimalCondition.Near
 public import OptimalCondition.Far
 
 /-!
 # Atomization of the logarithmic potential (Theorem 1.11)
+
+The estimate of `∑ log |p - q|` over the points `q` of `𝒫_N` other than a closest one
+(`sum_log_erase_closest`), and from it (10), (11) and Remark 1.12. It is obtained by adding the
+estimates of the parallels far from `p` (Lemma 6.5) and near `p` (Lemmas 6.3, 6.4) and the
+comparison of Proposition 6.1.
 
 For fixed constants `C₁, C₂` of the admissible integers all the estimates are uniform in `N`, in
 the integers, and in the longitudes of the points of each parallel.
@@ -21,9 +26,6 @@ public section
 open MeasureTheory Set Metric
 
 namespace OptimalCondition
-
-/-- A point of the parallel `Q_h` belongs to the parallel. -/
-private lemma height_gamma (h θ : ℝ) : gamma h θ 2 = h := by simp [gamma]
 
 /-- The claim for a parallel which does not contain the closest point `q₀`. -/
 private lemma abs_sum_log_sub_le {K c : ℝ} (hK : 0 < K) (hc : 0 < c) :
@@ -222,9 +224,8 @@ private lemma parallel_mem_points {N M : ℕ} {r : ℕ → ℕ} (α β : ℕ →
     (hP : P ∈ parIndex M) {i : ℕ} (hi : i < parCard M r P) :
     gamma (parHeight N M r P) (Sum.elim α β P + 2 * Real.pi * i / parCard M r P) ∈
       points N M r α β := by
-  rcases P with j | j <;>
-    simp only [points, circlePts, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
-      Finset.mem_range]
+  rw [mem_points_iff]
+  rcases P with j | j
   · rw [parIndex, Finset.inl_mem_disjSum] at hP
     exact Or.inl ⟨j, hP, i, hi, rfl⟩
   · rw [parIndex, Finset.inr_mem_disjSum] at hP
@@ -233,11 +234,33 @@ private lemma parallel_mem_points {N M : ℕ} {r : ℕ → ℕ} (α β : ℕ →
 private lemma exists_parallel_of_mem {N M : ℕ} {r : ℕ → ℕ} {α β : ℕ → ℝ} {q : E3}
     (hq : q ∈ points N M r α β) : ∃ P ∈ parIndex M, ∃ i < parCard M r P,
       gamma (parHeight N M r P) (Sum.elim α β P + 2 * Real.pi * i / parCard M r P) = q := by
-  simp only [points, circlePts, Finset.mem_union, Finset.mem_biUnion, Finset.mem_image,
-    Finset.mem_range] at hq
-  rcases hq with ⟨j, hj, i, hi, e⟩ | ⟨j, hj, i, hi, e⟩
+  rcases mem_points_iff.1 hq with ⟨j, hj, i, hi, e⟩ | ⟨j, hj, i, hi, e⟩
   · exact ⟨.inl j, Finset.inl_mem_disjSum.2 hj, i, hi, e⟩
   · exact ⟨.inr j, Finset.inr_mem_disjSum.2 hj, i, hi, e⟩
+
+/-- The sum of the errors over the parallels other than `P₀`: the far ones are bounded by `Kf` in
+each of the two families, and the at most eight near ones by `Kn` each. -/
+private lemma abs_sum_erase_parIndex_le {M l : ℕ} {D : ℕ ⊕ ℕ → ℝ} {P₀ : ℕ ⊕ ℕ} {Kf Kn : ℝ}
+    (hKn : 0 ≤ Kn)
+    (hfarm : ∑ j ∈ Finset.Icc 2 (2 * M - 2) with j + 2 ≤ l ∨ l + 2 ≤ j, |D (.inl j)| ≤ Kf)
+    (hfare : ∑ j ∈ Finset.Icc 1 (2 * M - 2) with j + 2 ≤ l ∨ l + 2 ≤ j, |D (.inr j)| ≤ Kf)
+    (hD : ∀ P ∈ parIndex M, P ≠ P₀ → |D P| ≤ Kn) :
+    |∑ P ∈ (parIndex M).erase P₀, D P| ≤ 2 * Kf + 8 * Kn := by
+  set E : ℕ ⊕ ℕ → ℝ := fun P ↦ if P = P₀ then 0 else |D P| with hE
+  have hE1 : ∀ P ∈ parIndex M, E P ≤ |D P| ∧ E P ≤ Kn := by
+    intro P hP
+    simp only [hE]
+    split_ifs with he
+    · exact ⟨abs_nonneg _, hKn⟩
+    · exact ⟨le_rfl, hD P hP he⟩
+  have hEsum : ∑ P ∈ parIndex M, E P ≤ 2 * Kf + 8 * Kn := by
+    simp only [parIndex, Finset.sum_disjSum]
+    exact sum_le_of_near_far hKn hfarm hfare _ _ (fun j ↦ abs_nonneg _)
+      (fun j hj ↦ hE1 _ (Finset.inl_mem_disjSum.2 hj))
+      fun j hj ↦ hE1 _ (Finset.inr_mem_disjSum.2 hj)
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (le_trans (le_of_eq ?_) hEsum)
+  rw [← Finset.sum_erase (a := P₀) (parIndex M) (show E P₀ = 0 from ite_eq_left rfl)]
+  exact Finset.sum_congr rfl fun P hP ↦ (ite_eq_right (Finset.ne_of_mem_erase hP)).symm
 
 /-- Different parallels have different heights. -/
 private lemma parallel_height_ne {N M : ℕ} {r : ℕ → ℕ} {c : ℝ} (hc : 0 < c)
@@ -349,7 +372,7 @@ theorem sum_log_erase_closest {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃
     intro P hP hne i _ e
     refine hheight P hP P₀ hP₀ hne ?_
     have := congrArg (fun v : E3 ↦ v 2) (e.trans hq.symm)
-    simpa only [hg, height_gamma] using this
+    simpa only [hg, gamma_apply_two] using this
   have hsame₀ : ∀ i < A P₀, i ≠ i₀ → g P₀ i ≠ q₀ := by
     intro i hi hne e
     have hpos : 0 < c1 / √N := div_pos hc1 hsN
@@ -381,18 +404,6 @@ theorem sum_log_erase_closest {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃
   -- the other parallels
   obtain ⟨l, hl, hpl⟩ := h.exists_mem_band hC₁ p
   obtain ⟨hfarm, hfare⟩ := h65 N M r α β h l hl p hpl
-  set E : ℕ ⊕ ℕ → ℝ := fun P ↦ if P = P₀ then 0 else |D P| with hE
-  have hEsum : ∑ P ∈ s, E P ≤ 2 * K3 + 8 * K7 := by
-    have hE1 : ∀ P ∈ s, E P ≤ |D P| ∧ E P ≤ K7 := by
-      intro P hP
-      simp only [hE]
-      split_ifs with he
-      · exact ⟨abs_nonneg _, hK7.le⟩
-      · exact ⟨le_rfl, hDfar P hP he⟩
-    simp only [s, parIndex, Finset.sum_disjSum]
-    exact sum_le_of_near_far hK7.le hfarm hfare _ _ (fun j ↦ abs_nonneg _)
-      (fun j hj ↦ hE1 _ (Finset.inl_mem_disjSum.2 hj))
-      fun j hj ↦ hE1 _ (Finset.inr_mem_disjSum.2 hj)
   -- the sum
   have htotal : ∑ q ∈ points N M r α β with q ≠ q₀, Real.log ‖(p : E3) - q‖ -
       parallelSum N M r p - Real.log √N = D₀ + ∑ P ∈ s.erase P₀, D P := by
@@ -402,10 +413,8 @@ theorem sum_log_erase_closest {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃
     rw [Finset.sum_filter, hsum, hps]
     exact sum_split hP₀ hq hother hsame₀ (fun q ↦ Real.log ‖(p : E3) - q‖)
       (fun P ↦ meanLog p (x P)) (Real.log √N)
-  have hrest : |∑ P ∈ s.erase P₀, D P| ≤ 2 * K3 + 8 * K7 := by
-    refine (Finset.abs_sum_le_sum_abs _ _).trans (le_trans (le_of_eq ?_) hEsum)
-    rw [← Finset.sum_erase (a := P₀) s (show E P₀ = 0 from ite_eq_left rfl)]
-    exact Finset.sum_congr rfl fun P hP ↦ (ite_eq_right (Finset.ne_of_mem_erase hP)).symm
+  have hrest : |∑ P ∈ s.erase P₀, D P| ≤ 2 * K3 + 8 * K7 :=
+    abs_sum_erase_parIndex_le hK7.le hfarm hfare hDfar
   have h6 := h61 N M r h p
   rw [integral_log_norm_sub] at h6
   rw [abs_le] at h6 hD₀ hrest ⊢

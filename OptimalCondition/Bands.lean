@@ -6,7 +6,7 @@ Authors: Joaquim Ortega-Cerdà
 module
 
 public import OptimalCondition.Parallel
-public import OptimalCondition.Quadrature
+import OptimalCondition.Quadrature
 
 /-!
 # Comparison of integrals on parallels and bands (Lemmas 5.5, 5.6, 6.2)

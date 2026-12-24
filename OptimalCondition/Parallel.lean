@@ -6,6 +6,7 @@ Authors: Joaquim Ortega-Cerdà
 module
 
 public import OptimalCondition.Sphere
+import TauCeti.Analysis.SpecialFunctions.Integrals.PosLog
 
 /-!
 # Parallels: distances and mean values (Lemmas 4.1, 5.1, 5.3, 5.4)
@@ -18,8 +19,9 @@ value `f_p(h)` of `log |p - q|` over the parallel `Q_h`.
 * Lemma 4.1: the paper uses the arc sine and the mean value theorem. Here the identity
   `D² (1 - hc + uv) = 2 (h - c)²`, with `u = √(1-c²)`, `v = √(1-h²)`, `D = parDist c h`,
   replaces them; `lemma4_1` holds with `K = 2`.
-* NOTEBOOK: the identity also gives the two bounds of Lemma 4.1 without the condition
-  `|h - c| ≤ 1/4` (`parDist_mul_le`, `abs_sub_le_parDist_mul`); they are needed in this form.
+* The identity also gives the two bounds of Lemma 4.1 without the condition
+  `|h - c| ≤ 1/4` (`parDist_mul_le`, `abs_sub_le_parDist_mul`); the later files
+  need them in this form.
 * (15): instead of Cauchy–Schwarz, `1 - ⟨p, γ⟩² - u² sin² (φ - θ)` is written as a square.
 -/
 
@@ -322,17 +324,6 @@ theorem intervalIntegrable_log_norm_sub_gamma (p : S2) {h : ℝ} (hh : h ∈ Icc
   have h1 := hper.intervalIntegrable Real.two_pi_pos.ne' (t := 0) (by rw [zero_add]; exact h0)
   simpa using (h1 (a - φ) (b - φ)).comp_sub_right φ
 
-/-- The mean value of `log |z - a|` over the circle of radius `b` is `log (max a b)`. -/
-private lemma circleAverage_log_norm_sub_ofReal {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    Real.circleAverage (fun z ↦ Real.log ‖z - a‖) 0 b = Real.log (max a b) := by
-  rcases hb.eq_or_lt with rfl | hb'
-  · rw [Real.circleAverage_zero, max_eq_left ha]
-    simp [abs_of_nonneg ha]
-  · rw [circleAverage_log_norm_sub_const_eq_log_radius_add_posLog hb'.ne', zero_sub, norm_neg,
-      Complex.norm_of_nonneg ha, Real.posLog_eq_log_max_one (by positivity),
-      ← Real.log_mul hb'.ne' (by positivity), mul_max_of_nonneg _ _ hb, mul_one,
-      mul_inv_cancel_left₀ hb'.ne', max_comm]
-
 /-- **Lemma 5.3**, the formula `f_p(h) = ½ log (1 - hc + |h - c|)`. -/
 theorem lemma5_3 (p : S2) {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) :
     meanLog p h = 1 / 2 * Real.log (1 - h * (p : E3) 2 + |h - (p : E3) 2|) := by
@@ -355,7 +346,8 @@ theorem lemma5_3 (p : S2) {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) :
     rw [h3, hα2, hβ2, show (1 + h) * (1 - c) = 1 - h * c + (h - c) by ring,
       show (1 - h) * (1 + c) = 1 - h * c + -(h - c) by ring, max_add_add_left,
       ← abs_eq_max_neg]
-  rw [h1, circleAverage_log_norm_sub_ofReal hα hβ, ← h2, Real.log_pow]
+  rw [h1, TauCeti.circleAverage_log_norm_sub_const_eq_log_max, abs_of_nonneg hβ, zero_sub,
+    norm_neg, Complex.norm_of_nonneg hα, max_comm, ← h2, Real.log_pow]
   push_cast
   ring
 

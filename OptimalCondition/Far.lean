@@ -5,11 +5,16 @@ Authors: Joaquim Ortega-Cerdà
 -/
 module
 
-public import OptimalCondition.PointsToParallel
+import OptimalCondition.PointsToParallel
 public import OptimalCondition.Configuration
 
 /-!
 # Parallels that are far from the point (Lemma 6.5)
+
+For a parallel of a band that is not a neighbour of the band of `p`, the difference between the sum
+of `log |p - qᵢ|` and `A f_p(h)` is bounded (Lemma 5.2) by the integral over the band of a kernel
+in `|p - q|`. The bands have disjoint interiors, so these bounds add up to an integral over a
+region at distance at least `c/√N` of `p`, which is bounded uniformly.
 -/
 
 public section
@@ -368,6 +373,16 @@ private lemma assemble_bound {d K A v R J₁ J₃ P₁ P₃ D₁ D₃ S₁ S₃ 
   rw [e]
   exact (mul_le_mul_of_nonneg_left h9 hK).trans_eq (by ring)
 
+/-- A band of width `2R/N`, with `R ≥ L > 0`, has measure at least `L/N`. -/
+private lemma inv_sigma_real_band_le {a b R L N : ℝ} (ha : -1 ≤ a) (hab : a < b) (hb : b ≤ 1)
+    (hwidth : b - a = 2 * R / N) (hL : 0 < L) (hR : L ≤ R) (hN : 0 < N) :
+    (sigma.real (band a b))⁻¹ ≤ N / L := by
+  rw [sigma_real_band ha hab.le hb, hwidth]
+  have : 0 < R := hL.trans_le hR
+  have e : (2 * R / N / 2)⁻¹ = N / R := by field_simp
+  rw [e]
+  exact div_le_div_of_nonneg_left hN.le hL hR
+
 /-- The bound of one parallel of the band `B = [a, b]`, with the constants of the estimates of
 Section 4. -/
 private lemma abs_parallel_le {c₀ Kc Ks C₁ C₂ : ℝ} (hc₀ : 0 < c₀) (hKc : 0 < Kc) (hKs : 0 < Ks)
@@ -419,17 +434,10 @@ private lemma abs_parallel_le {c₀ Kc Ks C₁ C₂ : ℝ} (hc₀ : 0 < c₀) (h
     have h3 : 2 * R / N * A ≤ 2 * (C₂ * m) / N * (Kc * √Ks * m) :=
       mul_le_mul (by gcongr) hAup hA0.le (by positivity)
     linarith
-  have hγ : ∀ θ, c₀ / Kc * v / A ≤ ‖(p : E3) - gamma x θ‖ := by
-    intro θ
-    let q : S2 := ⟨gamma x θ, mem_sphere_zero_iff_norm.2 (norm_gamma (Ioo_subset_Icc_self hx) θ)⟩
-    have e : (q : E3) 2 = x := by simp [q, gamma]
-    exact hsepA q (show (q : E3) 2 ∈ Icc a b from e.symm ▸ hxab)
-  have hσ : (sigma.real (band a b))⁻¹ ≤ N / (C₁ * m) := by
-    rw [sigma_real_band ha hab.le hb, hwidth]
-    have : 0 < R := (mul_pos hC₁ hm0).trans_le hRm
-    have e : (2 * R / N / 2)⁻¹ = N / R := by field_simp
-    rw [e]
-    exact div_le_div_of_nonneg_left hN0.le (mul_pos hC₁ hm0) hRm
+  have hγ : ∀ θ, c₀ / Kc * v / A ≤ ‖(p : E3) - gamma x θ‖ :=
+    le_norm_sub_gamma_of_band ha hb hsepA hxab
+  have hσ : (sigma.real (band a b))⁻¹ ≤ N / (C₁ * m) :=
+    inv_sigma_real_band_le ha hab hb hwidth (mul_pos hC₁ hm0) hRm hN0
   have hi : ∀ s : ℕ, IntegrableOn (fun q : S2 ↦ 1 / ‖(p : E3) - q‖ ^ s) (band a b) sigma :=
     integrableOn_inv_pow (div_pos hc₀ hsN) p (measurableSet_band a b) hsep
   have hI0 : ∀ s : ℕ, 0 ≤ ∫ q in band a b, 1 / ‖(p : E3) - q‖ ^ s ∂sigma := fun s ↦

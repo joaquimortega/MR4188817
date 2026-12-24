@@ -5,7 +5,7 @@ Authors: Joaquim Ortega-Cerdà
 -/
 module
 
-public import OptimalCondition.SolutionMap
+import OptimalCondition.SolutionMap
 public import OptimalCondition.Sphere
 
 /-!
@@ -23,30 +23,6 @@ namespace OptimalCondition
 
 /-! ### Homogeneous polynomials -/
 
-private lemma homEval_smul {N : ℕ} (a : Fin (N + 1) → ℂ) (c : ℂ) (x : C2) :
-    homEval a (c • x) = c ^ N * homEval a x := by
-  simp only [homEval, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ ↦ ?_
-  have h : c ^ N = c ^ (i : ℕ) * c ^ (N - i) := by
-    rw [← pow_add]
-    congr 1
-    omega
-  simp only [PiLp.smul_apply, smul_eq_mul, mul_pow, h]
-  ring
-
-private lemma differentiable_homEval {N : ℕ} (a : Fin (N + 1) → ℂ) :
-    Differentiable ℂ (homEval a) := by
-  unfold homEval
-  fun_prop
-
-private lemma hasDerivAt_homEval_line {N : ℕ} (a : Fin (N + 1) → ℂ) (ζ v : C2) :
-    HasDerivAt (fun s : ℂ ↦ homEval a (ζ + s • v)) (fderiv ℂ (homEval a) ζ v) 0 := by
-  have h2 : HasDerivAt (fun s : ℂ ↦ ζ + s • v) v 0 := by
-    simpa using ((hasDerivAt_id (0 : ℂ)).smul_const v).const_add ζ
-  exact HasFDerivAt.comp_hasDerivAt (l := homEval a) (f := fun s : ℂ ↦ ζ + s • v) (0 : ℂ)
-    (by simpa using (differentiable_homEval a ζ).hasFDerivAt) h2
-
-/-- The derivative of a homogeneous polynomial is homogeneous. -/
 private lemma fderiv_homEval_smul {N : ℕ} (hN : 1 ≤ N) (a : Fin (N + 1) → ℂ) {c : ℂ} (hc : c ≠ 0)
     (ζ v : C2) :
     fderiv ℂ (homEval a) (c • ζ) v = c ^ (N - 1) * fderiv ℂ (homEval a) ζ v := by
@@ -338,8 +314,6 @@ private lemma lintegral_sphereIntegrand_gamma {N : ℕ} (a : Fin (N + 1) → ℂ
 
 private lemma integral_meanSq {N : ℕ} (a : Fin (N + 1) → ℂ) :
     ∫ t in (-1 : ℝ)..1, meanSq a t = 4 * Real.pi / (N + 1) * weylNorm a ^ 2 := by
-  have hW : weylNorm a ^ 2 = ∑ i : Fin (N + 1), ((N.choose i : ℝ))⁻¹ * ‖a i‖ ^ 2 :=
-    Real.sq_sqrt (Finset.sum_nonneg fun _ _ ↦ by positivity)
   have hbeta (i : Fin (N + 1)) :
       ∫ t in (-1 : ℝ)..1, ((1 + t) / 2) ^ (i : ℕ) * ((1 - t) / 2) ^ (N - i) =
         2 * (((N : ℝ) + 1) * N.choose i)⁻¹ := by
@@ -353,7 +327,7 @@ private lemma integral_meanSq {N : ℕ} (a : Fin (N + 1) → ℂ) :
     ring
   unfold meanSq
   rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_finsetSum
-    fun i _ ↦ Continuous.intervalIntegrable (by fun_prop) _ _, hW, Finset.mul_sum,
+    fun i _ ↦ Continuous.intervalIntegrable (by fun_prop) _ _, weylNorm_sq, Finset.mul_sum,
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [intervalIntegral.integral_const_mul, hbeta]
@@ -424,10 +398,7 @@ theorem stereo_injective : Function.Injective stereo := by
 `z = (a + ib)/(1 - c)`. -/
 theorem exists_stereo_eq (p : S2) (hp : (p : E3) 2 ≠ 1) :
     stereo ((((p : E3) 0 : ℂ) + (p : E3) 1 * Complex.I) / ((1 - (p : E3) 2 : ℝ) : ℂ)) = p := by
-  have hsum : (p : E3) 0 ^ 2 + (p : E3) 1 ^ 2 + (p : E3) 2 ^ 2 = 1 := by
-    have h := EuclideanSpace.norm_sq_eq (p : E3)
-    rw [norm_eq_of_mem_sphere p] at h
-    simpa [Fin.sum_univ_three] using h.symm
+  have hsum := sum_sq_sphere p
   have hc : 1 - (p : E3) 2 ≠ 0 := sub_ne_zero.2 hp.symm
   set z : ℂ := (((p : E3) 0 : ℂ) + (p : E3) 1 * Complex.I) / ((1 - (p : E3) 2 : ℝ) : ℂ) with hz
   have hre : z.re = (p : E3) 0 / (1 - (p : E3) 2) := by

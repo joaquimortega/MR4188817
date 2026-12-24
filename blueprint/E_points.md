@@ -45,4 +45,4 @@ The argument is the one above, with these technical changes.
 * Lemma 6.3, (S): the statement proved is that there is an integrable majorant `G` of the negative part on the arc with `∫G ≤ 6π/A`.
 * Lemma 6.3, step 4: the near points are not counted. Their error `≤ E` is bounded by `E (πK²)²/k²`, so all the points `i ≠ i₀` are summed with `∑ 1/k² ≤ 4`.
 * Lemma 6.5: `N∫a³ ≤ 3` is computed by splitting `[0,1]` at `1 - 1/N`. The sum over the bands uses that almost every point is in at most one band.
-* No statement was changed, and nothing from another module was proved again.
+* The bound of a distance on a parallel by the distance to a band is `le_norm_sub_gamma_of_band` (`Sphere`).

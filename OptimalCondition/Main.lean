@@ -5,11 +5,15 @@ Authors: Joaquim Ortega-Cerdà
 -/
 module
 
-public import OptimalCondition.Atomization
+import OptimalCondition.Atomization
 public import OptimalCondition.Energy
 
 /-!
 # The polynomials with optimal condition number (Lemma 1.7, Theorem 1.8)
+
+An explicit admissible family (Lemma 1.7), the identification of the zeros of `P_N` with the points
+of `𝒫_N`, the bound `μ_norm(P_N) ≤ C √N` (Theorem 1.8), the explicit solution of Problem 1.2, and
+the asymptotics of the minimal logarithmic energy up to `O(N)`.
 -/
 
 public section
@@ -105,9 +109,6 @@ private noncomputable def zof (v : E3) : ℂ :=
 private lemma rho_neg (h : ℝ) : rho (-h) = (rho h)⁻¹ := by
   rw [rho, rho, ← Real.sqrt_inv, inv_div]
   ring_nf
-
-private lemma rho_pos {h : ℝ} (hh : h ∈ Ioo (-1 : ℝ) 1) : 0 < rho h :=
-  Real.sqrt_pos.2 (div_pos (by linarith [hh.2]) (by linarith [hh.1]))
 
 private lemma zof_gamma {h : ℝ} (hh : h ∈ Ioo (-1 : ℝ) 1) (θ : ℝ) :
     zof (gamma h θ) = rho (-h) * Complex.exp (θ * Complex.I) := by
@@ -434,18 +435,11 @@ theorem abs_minEnergy_sub_le : ∃ K : ℝ, 0 < K ∧ ∀ N : ℕ,
     ⟨e i, mem_sphere_zero_iff_norm.2 (h.norm_of_mem_points hC₁ (e i).property)⟩
   have hxinj : Function.Injective x := fun a b hab ↦
     e.injective (Subtype.ext (congrArg (fun y : S2 ↦ (y : E3)) hab))
-  have hterm : ∀ i, ∑ j with j ≠ i, Real.log (1 / dist (x i) (x j)) ≤
+  have hterm : ∀ i, -Real.log (∏ j with j ≠ i, ‖(x i : E3) - x j‖) ≤
       Real.log K / 2 + kappa * N - Real.log N / 2 := by
     intro i
-    have h1 : ∑ j with j ≠ i, Real.log (1 / dist (x i) (x j)) =
-        -Real.log (∏ j with j ≠ i, ‖(e i : E3) - e j‖) := by
-      rw [Real.log_prod, ← Finset.sum_neg_distrib]
-      · refine Finset.sum_congr rfl fun j _ ↦ ?_
-        rw [one_div, Real.log_inv, Subtype.dist_eq, dist_eq_norm]
-      · intro j hj
-        refine norm_ne_zero_iff.2 (sub_ne_zero.2 fun h ↦ ?_)
-        exact (Finset.mem_filter.1 hj).2 (e.injective (Subtype.ext h)).symm
-    rw [h1, prod_ne_enum e i fun q ↦ ‖(e i : E3) - q‖]
+    change -Real.log (∏ j with j ≠ i, ‖(e i : E3) - e j‖) ≤ _
+    rw [prod_ne_enum e i fun q ↦ ‖(e i : E3) - q‖]
     have h2 := (h12 N (M N) (r N) 0 0 h _ (e i).property).1
     rw [Finset.prod_pow] at h2
     have h3 := Real.log_le_log (by positivity) h2
@@ -453,8 +447,9 @@ theorem abs_minEnergy_sub_le : ∃ K : ℝ, 0 < K ∧ ∀ N : ℕ,
       Real.log_inv, Real.log_exp, Real.log_pow, ← hs] at h3
     push_cast at h3
     linarith
-  have hE : logEnergy x ≤ N * (Real.log K / 2 + kappa * N - Real.log N / 2) :=
-    (Finset.sum_le_card_nsmul _ _ _ fun i _ ↦ hterm i).trans_eq (by simp)
+  have hE : logEnergy x ≤ N * (Real.log K / 2 + kappa * N - Real.log N / 2) := by
+    rw [logEnergy_eq_sum_log_prod hxinj]
+    exact (Finset.sum_le_card_nsmul _ _ _ fun i _ ↦ hterm i).trans_eq (by simp)
   have hup := (minEnergy_le x hxinj).trans hE
   have h1 := mul_le_mul_of_nonneg_left
     ((le_abs_self _).trans (le_max_left |Real.log K| 1)) hNpos.le
