@@ -1,0 +1,316 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml (v0.4): repo-root metadata for this formalization project.
+
+version: "v0.4"
+
+project:
+  name: "A sequence of polynomials with optimal condition number (Beltrán, Etayo, Marzo, Ortega-Cerdà 2021)"
+  description: >-
+    A Lean 4 / Mathlib / Tau Ceti formalization of C. Beltrán, U. Etayo, J. Marzo, J. Ortega-Cerdà, "A sequence of
+    polynomials with optimal condition number", J. Amer. Math. Soc. 34 (2021), 219–244 (MR4188817).
+
+    Proved here: the explicit polynomials P_N of the paper have degree N and normalized condition number at most
+    C√N (Theorem 1.8), which is the optimal order (Lemma 1.1) and solves a problem of Shub and Smale (1993);
+    the discrete logarithmic potential of the points of the sphere that correspond to the zeros (Theorem 1.11).
+    The results that the paper quotes and uses are proved too: the condition number as the norm of the derivative of
+    the solution map, its formula in terms of points of the sphere, Theorem 1.4 of Shub and Smale, and
+    the first two terms of the minimal logarithmic energy. There is no literature hypothesis.
+
+    Not proved here: the existence of the constant C_log in the expansion of the minimal energy (Bétermin, Sandier),
+    which the paper recalls and does not use; statements on probability and complexity in the introduction (README.md).
+
+    Techniques. As in the paper: the potential of the area is compared with the potential of parallels by the midpoint
+    and Simpson rules, and then with the potential of equidistributed points of the parallels.
+
+    The formalization was directed by one of the authors of the paper. NOTEBOOK.md records the corrections,
+    clarifications and simplifications; a corrected version of the paper is fixed/sequence_polynomials_fixed.pdf.
+  authors:
+    - "Claude Opus 5.6 and Claude Sonnet 5.6 (Anthropic), multi-agent run in Claude Code"
+    - "Joaquim Ortega-Cerdà (direction)"
+  responsible_maintainers:
+    - "Joaquim Ortega-Cerdà"
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "A sequence of polynomials with optimal condition number"
+    authors: ["Carlos Beltrán", "Ujué Etayo", "Jordi Marzo", "Joaquim Ortega-Cerdà"]
+    id: "J. Amer. Math. Soc. 34 (2021), no. 1, 219–244; doi:10.1090/jams/956; MR4188817"
+    type: "article"
+    location: "all the results of the paper"
+    relationship: "formalizes"
+    note: >-
+      The printed version is authoritative, except for the errors recorded in NOTEBOOK.md.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: "Lake dependency (commit b1f62893)."
+  - id: "https://github.com/joaquimortega/MR2726443"
+    relationship: "builds-on"
+    note: "Spherical coordinates and rotations of the sphere, copied (VENDORED.md)."
+
+classification:
+  arxiv: ["math.NA", "math.CA", "math.CV"]
+  msc2020: ["65Y20", "30C15", "31C20"]
+
+status:
+  scope: >-
+    Proved: all the results of the paper, and the quoted results that it uses. About 8700 lines in
+    OptimalCondition/ (16 files). No sorry, axiom or native_decide; no linter warning with the Mathlib standard
+    set; 33 main theorems checked by lake comparator.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "OptimalCondition.exists_solutionMap"
+      file: "OptimalCondition/SolutionMap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.weylNorm_comp_unitary"
+      file: "OptimalCondition/SolutionMap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.exists_homEval_comp"
+      file: "OptimalCondition/SolutionMap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.weylNorm_sq_eq_integral_plane"
+      file: "OptimalCondition/SolutionMap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.muNormAt_eq"
+      file: "OptimalCondition/Weyl.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.muNorm_eq_iSup"
+      file: "OptimalCondition/Weyl.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.muNormAt_eq_top_iff"
+      file: "OptimalCondition/Weyl.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.muNormAt_X_pow_sub_one"
+      file: "OptimalCondition/Weyl.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.muNorm_X_pow_sub_one"
+      file: "OptimalCondition/Weyl.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.muNormAt_prod"
+      file: "OptimalCondition/Weyl.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.muNorm_prod"
+      file: "OptimalCondition/Weyl.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.muNorm_C_mul"
+      file: "OptimalCondition/Weyl.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.integral_integral_log"
+      file: "OptimalCondition/Sphere.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.logEnergy_ge"
+      file: "OptimalCondition/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.minEnergy_ge"
+      file: "OptimalCondition/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.exists_logEnergy_eq_minEnergy"
+      file: "OptimalCondition/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.lemma1_1"
+      file: "OptimalCondition/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.theorem1_4"
+      file: "OptimalCondition/Energy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.lemma1_7"
+      file: "OptimalCondition/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.exists_isAdmissibleFamily"
+      file: "OptimalCondition/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.Admissible.natDegree_optPoly"
+      file: "OptimalCondition/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.Admissible.optPoly_roots"
+      file: "OptimalCondition/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.theorem1_8_uniform"
+      file: "OptimalCondition/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.theorem1_8"
+      file: "OptimalCondition/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.problem1_2"
+      file: "OptimalCondition/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.abs_minEnergy_sub_le"
+      file: "OptimalCondition/Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.Admissible.card_points"
+      file: "OptimalCondition/Configuration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.points_separated"
+      file: "OptimalCondition/Configuration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.points_dense"
+      file: "OptimalCondition/Configuration.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.theorem1_11"
+      file: "OptimalCondition/Atomization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.theorem1_11_prod"
+      file: "OptimalCondition/Atomization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.remark1_12"
+      file: "OptimalCondition/Atomization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+    - declaration: "OptimalCondition.proposition6_1"
+      file: "OptimalCondition/BandsToParallels.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/config.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        One coordinator session: design, definitions, statements, proof documents, merging, the corrected paper.
+        Independent referee agents reviewed definitions, statements and proof documents. Each agent
+        worked in its own git worktree with a memory-capped build wrapper; a script checked at every merge that no
+        reviewed statement changed.
+      cost:
+        wall_time: "about 1.5 hours"
+        spend_usd: "subscription-based usage"
+        hardware: "API-only; Lean builds on one Linux workstation"
+      prompting_notes: >-
+        Guides for implementers and reviewers (blueprint/GUIDE_*.md); statements frozen after review.
+    - method: "agent"
+      models: ["claude-sonnet-5-6"]
+      framework: "Claude Code"
+      tool_setup: "Implementers: proofs of the reviewed scaffold from the proof documents; quality pass."
+      cost:
+        wall_time: "included above"
+        spend_usd: "subscription-based usage"
+        hardware: "API-only"
+  spend_usd: "subscription-based usage"
+
+fidelity:
+  divergences: >-
+    If there is only one parallel (M = 1) the polynomial is z^N - 1; the paper does not separate this case. The constants
+    depend only on the constants of the admissible integers. Lemma 6.3 is proved for every parallel near the point, which
+    repairs a gap in the proof of Theorem 1.11. Remark 1.3 (model of computation) is not formalized; Problem 1.2 is stated for
+    N at least some N₀. The lower bound of the minimal energy has an elementary proof that is not in the
+    paper. NOTEBOOK.md has the details.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent Claude Opus 5.6 referee agents (reviews/)"
+  notes: >-
+    The definitions, the statements and the proof documents were reviewed. The main statements are checked by lake
+    comparator against the self-contained OptimalConditionChallenge.lean.
+
+alignment:
+  namespace: "OptimalCondition"
+  note: "Definitions: OptimalCondition/Defs.lean. Correspondence with the paper: README.md."
+
+acknowledgements: >-
+  Mathlib; Tau Ceti (TauCetiProject); leanprover/comparator; the formalization.yaml schema of the
+  mathlib-initiative.
