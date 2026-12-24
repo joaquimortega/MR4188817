@@ -15,3 +15,7 @@ It is convenient to prove first the claim as a lemma for one parallel (height `x
 **`theorem1_11`.** First part: `points_dense`. `𝒫_N` is finite and not empty (`card = N ≥ 1`): `infDist` is attained at `q₀`. If `p ∉ 𝒫_N`, `|p-q₀| > 0`, `log(√N dist) = log√N + log|p-q₀|`, and add `log|p-q₀|` to the sum.
 **`remark1_12`**: `p ∈ 𝒫_N`, `q₀ = p`; exponential of twice the sum: `∏|p-q|² = exp(2∑log|p-q|)`, `exp(2(-κN+½log N+O(1)))`.
 **`theorem1_11_prod`**: if `p ∈ 𝒫_N` the product and the distance are zero. Otherwise the exponential of (10).
+
+## Implementation notes
+* The parallels of both kinds are indexed by one disjoint sum (`parIndex`), so the claim for one parallel is used once.
+* In the claim, the lower bound for `|p-q₁|` uses `points_separated` (the points `q₁ ≠ q₀` of `𝒫_N`). The claim is `abs_sum_log_sub_le`; the splitting of the sum is `sum_split`.

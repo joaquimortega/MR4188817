@@ -15,3 +15,6 @@
 `P = c∏(X-z_j)` (ℂ is algebraically closed), `muNorm_C_mul`. If a zero is multiple `μ_norm = ∞`. Otherwise `S_i = ∏_{j≠i}|ẑ_i-ẑ_j| > 0`; `S = min S_i`; `-N log S ≥ ℰ ≥ κN²-½N log N-½N` gives `S ≤ e^{-κN+1/2}√N`; by (7) `μ_norm ≥ ½√(N(N+1))e^{-κN}/(e^{-κN+1/2}√N) ≥ ½e^{-1/2}√N`.
 
 **Theorem 1.4** (quoted from Shub–Smale III). Fix `i`; for `p ∈ 𝕊²` different from all `ẑ_j` replace `ẑ_i` by `p`: `ℰ(…p…) ≥ ℰ_N ≥ ℰ(ẑ) - c log N`. In both energies the pairs without `i` cancel: `-2∑_{j≠i}log|p-ẑ_j| ≥ -2∑_{j≠i}log|ẑ_i-ẑ_j| - c log N`, i.e. `∏_{j≠i}|p-ẑ_j|² ≤ N^c∏_{j≠i}|ẑ_i-ẑ_j|²`. Multiply by `|p-ẑ_i|²` and integrate: `∫|p-ẑ_i|²dσ = ∫(2-2⟨p,ẑ_i⟩)dσ = 2`. By (6) `μ_norm(P,z_i) ≤ ½√(N(N+1))√(2N^c) ≤ √(N^{1+c}(N+1))`.
+
+## Implementation notes
+* The argument is the one written above. The injective sets of `N` points used for `minEnergy` are `ẑ` for `z = 0, …, N-1`.

@@ -8,3 +8,6 @@ In `points N M r 0 0`: `h_M = 0`, `h_{2M-j} = -h_j`, `H_{2M-1-j} = -H_j` (`heigh
 **Theorem 1.8** (p. 226). By `optPoly_roots`, `P_N` is (monic, or up to a constant) `∏(X-z_j)` with `{ẑ_j} = 𝒫_N`. By Theorem 1.11 `∫∏|p-ẑ_j|²dσ ≤ Ke^{-2κN}N∫dist² ≤ K'e^{-2κN}`, by Remark 1.12 `∏_{j≠i}|ẑ_i-ẑ_j| ≥ K⁻¹e^{-κN}√N`; (7): `μ_norm ≤ ½√(N(N+1))K e^{-κN}/(e^{-κN}√N) ≤ K''√N`.
 `problem1_2`: `C√N ≤ N` if `N ≥ C²`; `N ≥ 16`.
 **`abs_minEnergy_sub_le`.** Lower bound `minEnergy_ge`. Upper bound: an enumeration of `𝒫_N` for an admissible family; `ℰ(𝒫_N) = -∑_p∑_{q≠p}log|p-q| ≤ -∑_p(-κN+½log N-K) = κN²-½N log N+KN` (Remark 1.12).
+
+## Implementation notes
+* `optPoly N M r = ∏_{q ∈ 𝒫_N} (X - z(q))` (`optPoly_eq_prod`) gives the degree and the roots; `sum_points` is applied in `Additive ℂ[X]`.
