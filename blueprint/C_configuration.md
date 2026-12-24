@@ -23,3 +23,9 @@ Bands: `c ≥ H_ℓ`, `q₂ ≤ H_{j-1} ≤ H_{ℓ+1}` if `j ≥ ℓ+2`; `parDis
 **The set.** `sum_points`: `Finset.sum_union` and `sum_biUnion` (different heights: the third coordinate of `gamma h θ` is `h`), `sum_image` (injectivity in one parallel: `exists_separation_same`). `card_points`: `F = 1`: `∑ nMid + ∑ nEdge = ∑_{j=1}^{2M-1}(R_j - 2s_j) + ∑_{j=1}^{2M-2}(s_j+s_{j+1}) = N - 2∑s_j + 2∑s_j - s_1 - s_{2M-1} = N`, because `s_1 = s_{2M-1} = 0`.
 `points_separated`: two points of the same parallel, or of different parallels (`parDist_le`).
 `points_dense`: `p ∈ B_ℓ`, `p = γ_c(φ)`. `D(c, h_ℓ) ≤ D(H_{ℓ-1}, h_ℓ)` or `≤ D(H_ℓ, h_ℓ)` (monotone), so `|p - γ_{h_ℓ}(φ)| ≤ K/√N`. The parallel `Q_{h_ℓ}` has `A = nMid ≥ 1` points; some of them, with angle `θ_i`, satisfies `|φ-θ_i| ≤ π/A` modulo `2π`, so its distance to `γ_{h_ℓ}(φ)` is at most `√(1-h_ℓ²)π/A ≤ K/√N`.
+
+## Implementation notes
+* All the estimates of `1 - h_j²`, `1 - H_j²` and `1 - t²` come from one theorem with the explicit constant `2/C₁ + 16 max(C₂, C₁)` (`Admissible.one_sub_sq_const`); Lemmas 4.2, 4.3 and the counts use it.
+* Third part of `exists_one_sub_sq_bounds`: for `j < M` one has `H_j ≥ 0`, also for `j = 1`, so the separate argument for `j = 1` is not needed.
+* Lemma 4.3, lower bound: in all the cases there is `t` in the band `B_j` with `t² ≤ x h_j`, so `1 - x h_j ≤ 1 - t²`; the case `j = M` (`h_M = 0`) is included.
+* Statement: the hypothesis `h2 : j ≤ 2 * M - 1` of `symmR_symm` is not needed (for `j ≥ 2M` both sides are `r 0`), hence the linter warns. The statement is left as it is.
