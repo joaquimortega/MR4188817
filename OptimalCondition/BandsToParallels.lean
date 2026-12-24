@@ -176,7 +176,7 @@ private theorem abs_bandError_cap {C₁ C₂ K : ℝ} (hC₁ : 0 < C₁) {N M : 
   have hR : symmR M r j = r 1 := by
     rcases hj with rfl | rfl
     · rw [symmR, ite_eq_left hM]
-    · rw [symmR_symm le_rfl (by omega), symmR, ite_eq_left hM]
+    · rw [symmR_symm M r, symmR, ite_eq_left hM]
   have h1M : 1 ∈ Finset.Icc 1 M := Finset.mem_Icc.2 ⟨le_rfl, hM⟩
   have hr1 := h.le_r 1 h1M
   have hr2 := h.r_le 1 h1M

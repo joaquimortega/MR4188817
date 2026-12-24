@@ -66,7 +66,7 @@ theorem Admissible.sq_bounds (h : Admissible C₁ C₂ N M r) :
   exact ⟨by linarith, by linarith⟩
 
 /-- `r_{2M-j} = r_j`. -/
-theorem symmR_symm {j : ℕ} (h1 : 1 ≤ j) (h2 : j ≤ 2 * M - 1) :
+theorem symmR_symm (M : ℕ) (r : ℕ → ℕ) (j : ℕ) :
     symmR M r (2 * M - j) = symmR M r j := by
   unfold symmR
   split_ifs <;> congr 1 <;> omega
@@ -99,7 +99,7 @@ theorem Admissible.sum_symmR (h : Admissible C₁ C₂ N M r) :
   have d : ∑ j ∈ Finset.Ico 1 M, symmR M r (2 * M - j) = ∑ j ∈ Finset.Ico 1 M, symmR M r j :=
     Finset.sum_congr rfl fun j hj ↦ by
       rw [Finset.mem_Ico] at hj
-      exact symmR_symm hj.1 (by omega)
+      exact symmR_symm M r _
   have e : ∑ j ∈ Finset.Ico 1 M, symmR M r j = ∑ j ∈ Finset.Ico 1 M, r j :=
     Finset.sum_congr rfl fun j hj ↦ ite_eq_left (Finset.mem_Ico.1 hj).2.le
   have eM : symmR M r M = r M := ite_eq_left le_rfl
@@ -151,7 +151,7 @@ private theorem Admissible.sum_symmR_add (h : Admissible C₁ C₂ N M r) {j : �
     have e : 2 * M - 1 - j = (2 * M - 1 - (j + 1)) + 1 := by omega
     have e' : 2 * M - 1 - (j + 1) + 1 = 2 * M - (j + 1) := by omega
     have ih' := ih (by omega)
-    rw [e, Finset.sum_Icc_succ_top (by omega), e', symmR_symm (by omega) h2] at ih'
+    rw [e, Finset.sum_Icc_succ_top (by omega), e', symmR_symm M r] at ih'
     rw [Finset.sum_Icc_succ_top (Nat.le_add_left 1 j)]
     omega
 
@@ -759,11 +759,11 @@ theorem lemma4_3 (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ K : ℝ, 0 < K ∧ ∀ (N
 theorem sixth_symm (r : ℕ → ℕ) {j : ℕ} (h1 : 1 ≤ j) (h2 : j ≤ 2 * M - 1) :
     sixth M r (2 * M - j) = sixth M r j := by
   have e : (2 * M - j = 1 ∨ 2 * M - j = 2 * M - 1) ↔ (j = 1 ∨ j = 2 * M - 1) := by omega
-  simp only [sixth, e, symmR_symm h1 h2]
+  simp only [sixth, e, symmR_symm M r]
 
 /-- The numbers of points of the parallels `Q_{h_j}` are symmetric. -/
 theorem nMid_symm (r : ℕ → ℕ) {j : ℕ} (h1 : 1 ≤ j) (h2 : j ≤ 2 * M - 1) :
-    nMid M r (2 * M - j) = nMid M r j := by simp only [nMid, sixth_symm r h1 h2, symmR_symm h1 h2]
+    nMid M r (2 * M - j) = nMid M r j := by simp only [nMid, sixth_symm r h1 h2, symmR_symm M r]
 
 /-- The numbers of points of the parallels `Q_{H_j}` are symmetric. -/
 theorem nEdge_symm (r : ℕ → ℕ) {j : ℕ} (h1 : 1 ≤ j) (h2 : j ≤ 2 * M - 2) :
