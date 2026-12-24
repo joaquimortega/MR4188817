@@ -1,0 +1,44 @@
+Resolving dependencies
+Building OptimalConditionChallenge
+⚠ [18399/18401] Replayed OptimalConditionChallenge
+warning: OptimalConditionChallenge.lean:293:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:319:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:324:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:331:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:356:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:382:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:391:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:400:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:436:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:449:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:454:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:460:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:487:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:495:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:500:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:505:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:511:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:518:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:526:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:534:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:561:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:566:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:570:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:575:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:581:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:609:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:616:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:620:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:626:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:633:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:639:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:646:8: declaration uses `sorry`
+warning: OptimalConditionChallenge.lean:653:8: declaration uses `sorry`
+Build completed successfully (18401 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OptimalCondition.exists_solutionMap, OptimalCondition.weylNorm_comp_unitary, OptimalCondition.exists_homEval_comp, OptimalCondition.weylNorm_sq_eq_integral_plane, OptimalCondition.muNormAt_eq, OptimalCondition.muNorm_eq_iSup, OptimalCondition.muNormAt_eq_top_iff, OptimalCondition.muNormAt_X_pow_sub_one, OptimalCondition.muNorm_X_pow_sub_one, OptimalCondition.muNormAt_prod, OptimalCondition.muNorm_prod, OptimalCondition.muNorm_C_mul, OptimalCondition.integral_integral_log, OptimalCondition.logEnergy_ge, OptimalCondition.minEnergy_ge, OptimalCondition.exists_logEnergy_eq_minEnergy, OptimalCondition.lemma1_1, OptimalCondition.theorem1_4, OptimalCondition.lemma1_7, OptimalCondition.exists_isAdmissibleFamily, OptimalCondition.Admissible.natDegree_optPoly, OptimalCondition.Admissible.optPoly_roots, OptimalCondition.theorem1_8_uniform, OptimalCondition.theorem1_8, OptimalCondition.problem1_2, OptimalCondition.abs_minEnergy_sub_le, OptimalCondition.Admissible.card_points, OptimalCondition.points_separated, OptimalCondition.points_dense, OptimalCondition.theorem1_11, OptimalCondition.theorem1_11_prod, OptimalCondition.remark1_12, OptimalCondition.proposition6_1, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OptimalConditionChallenge
+Building OptimalConditionSolution
+Build completed successfully (20016 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, OptimalCondition.exists_solutionMap, OptimalCondition.weylNorm_comp_unitary, OptimalCondition.exists_homEval_comp, OptimalCondition.weylNorm_sq_eq_integral_plane, OptimalCondition.muNormAt_eq, OptimalCondition.muNorm_eq_iSup, OptimalCondition.muNormAt_eq_top_iff, OptimalCondition.muNormAt_X_pow_sub_one, OptimalCondition.muNorm_X_pow_sub_one, OptimalCondition.muNormAt_prod, OptimalCondition.muNorm_prod, OptimalCondition.muNorm_C_mul, OptimalCondition.integral_integral_log, OptimalCondition.logEnergy_ge, OptimalCondition.minEnergy_ge, OptimalCondition.exists_logEnergy_eq_minEnergy, OptimalCondition.lemma1_1, OptimalCondition.theorem1_4, OptimalCondition.lemma1_7, OptimalCondition.exists_isAdmissibleFamily, OptimalCondition.Admissible.natDegree_optPoly, OptimalCondition.Admissible.optPoly_roots, OptimalCondition.theorem1_8_uniform, OptimalCondition.theorem1_8, OptimalCondition.problem1_2, OptimalCondition.abs_minEnergy_sub_le, OptimalCondition.Admissible.card_points, OptimalCondition.points_separated, OptimalCondition.points_dense, OptimalCondition.theorem1_11, OptimalCondition.theorem1_11_prod, OptimalCondition.remark1_12, OptimalCondition.proposition6_1, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from OptimalConditionSolution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
