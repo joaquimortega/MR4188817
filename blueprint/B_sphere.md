@@ -35,3 +35,9 @@ Integrability: `circleIntegrable_log_norm_sub…`/`MeromorphicOn.circleIntegrabl
 Bounds: (15) `|⟨p,γ'⟩| ≤ v√G`: `⟨p,γ'⟩² = v²·u² sin²(φ-θ)` and `u²sin²(φ-θ) ≤ 1 - ⟨p,γ⟩² ≤ 2 - 2⟨p,γ⟩ = G`. (Paper: Cauchy–Schwarz with `p - ⟨p,γ⟩γ`. Directly: `1-⟨p,γ⟩² - u²sin² = (cv - hu cos(φ-θ))² ≥ 0`.) (16) `|⟨p,γ''⟩| ≤ uv`.
 So `|F''| ≤ uv/G + 2v²/G`, and `|F'''| ≤ v/√G + 6uv·v/G^{3/2} + 8v³/G^{3/2}`. `iteratedDeriv` at `θ`: the formulas hold in a neighbourhood of `θ` (`G > 0` is open; `Filter.EventuallyEq.deriv`).
 In Lean it is easier to compute with the real functions `G`, `sin`, `cos` than with the vector `γ`.
+
+## Implementation notes (`Sphere`)
+* `OptimalCondition/SphereCoordinates.lean` is the copy of the spherical coordinates (see `VENDORED.md`).
+* In `lintegral_sigma` the longitude is shifted from `(-π, π)` to `(0, 2π]` with `IsAddFundamentalDomain.setLIntegral_eq`.
+* `σ(𝕊²)` is normalized with `Measure.toSphere_apply_univ` and the volume of the ball, not with the area from the coordinates.
+* `setIntegral_band` uses the private lemma `map_val_sigma` (`σ`, seen in `ℝ³`, is the image of `dt dθ / 4π`) and `integral_prod`.

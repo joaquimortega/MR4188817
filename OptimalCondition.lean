@@ -14,4 +14,5 @@ public import OptimalCondition.PointsToParallel
 public import OptimalCondition.Quadrature
 public import OptimalCondition.SolutionMap
 public import OptimalCondition.Sphere
+public import OptimalCondition.SphereCoordinates
 public import OptimalCondition.Weyl
