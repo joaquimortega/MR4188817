@@ -18,8 +18,8 @@ open MeasureTheory Set
 
 namespace OptimalCondition
 
-/-- The sum `S_N`: the mean values of `log |p - q|` over the parallels, with the numbers of points as
-weights. The polar caps are included in the first sum, because `nMid M r 1 = nMid M r (2M-1) = r₁`. -/
+/-- The sum `S_N`: the mean values of `log |p - q|` over the parallels, with the numbers of points
+as weights. The polar caps are included in the first sum: `nMid M r 1 = nMid M r (2M-1) = r₁`. -/
 def parallelSum (N M : ℕ) (r : ℕ → ℕ) (p : E3) : ℝ :=
   ∑ j ∈ Finset.Icc 1 (2 * M - 1), nMid M r j * meanLog p (heighth N (symmR M r) j) +
     ∑ j ∈ Finset.Icc 1 (2 * M - 2), nEdge M r j * meanLog p (heightH N (symmR M r) j)

@@ -1,0 +1,7 @@
+# Guide for independent referees
+You did not write what you review. Find problems before the statements are frozen. For every declaration check: (1) truth as written in Lean (junk values: `x/0`, `log 0 = 0`, `√` of negative numbers, `gamma h` with `|h| > 1`, natural subtraction and division, non-integrable Bochner integrals, `ofReal`, `0/0` and `∞` in `ℝ≥0∞`,
+`N = 0`, `M = 1`, `C₂ ≤ 0`, empty parallels, repeated zeros, poles); try to build counterexamples, use numerics (short scripts, under a minute); (2) faithfulness to the printed paper (`literature/2021_JAMS_sequence_of_polynomials.pdf`, authoritative; `work/paper.txt` is its text, formulas are clearer in `literature/BEMOfinal.tex`, which has the same mathematics);
+(3) minimal hypotheses, no unused ones; uniformity of the constants; (4) completeness of the written proof for a literal implementer, library names exist, **the argument is the one of the paper unless the document gives a reason**;
+(5) interfaces between modules agree, no duplicates, no statement that is missing for a later module; (6) errata in `NOTEBOOK.md` against the PDF, and errata that are missing there.
+Write `reviews/rvN_….md`: verdict per module; numbered findings (declaration, blocker/major/minor, reason, exact proposed fix). Change no other file. Use `scripts/lbuild --file F.lean` for Lean checks (never plain `lake` or `lean`); keep single commands under a minute. Temporary files only in `scratch/`.
+Final message: verdicts, blockers and majors, one line each.
