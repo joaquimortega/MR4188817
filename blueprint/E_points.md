@@ -38,3 +38,11 @@ Sum over `j`: the bands have disjoint interiors, and the circles are null sets (
 `N∫b³ = N^{-1/2}∫_{|p-q| ≥ δ/√N}|p-q|⁻³ ≤ 1/δ` (`setIntegral_norm_sub_rpow_neg_three_le`).
 `N∫a³dσ = (N/2)∫_{-1}^1 min(1,(N(1-t²))^{-3/2})dt ≤ N∫_0^1 min(1,(N(1-t))^{-3/2})dt ≤ ∫_0^∞min(1,s^{-3/2})ds = 3` (`1-t² ≥ 1-t` for `t ≥ 0`; `integral_inner_sigma` with `p = e₃`, or `setIntegral_band`).
 In Lean the function `a` can have any value at the poles, a null set (`1/0 = 0`); define it as `if √N w ≤ 1 then 1 else 1/(√N w)`.
+
+## Implementation notes
+The argument is the one above, with these technical changes.
+* Lemma 5.2, second part: the integral over `γ_t` is made continuous in `t` with the kernel `1/max(|p-q|, δv/A)^s`, which agrees with `|p-q|^{-s}` in the band.
+* Lemma 6.3, (S): the statement proved is that there is an integrable majorant `G` of the negative part on the arc with `∫G ≤ 6π/A`.
+* Lemma 6.3, step 4: the near points are not counted. Their error `≤ E` is bounded by `E (πK²)²/k²`, so all the points `i ≠ i₀` are summed with `∑ 1/k² ≤ 4`.
+* Lemma 6.5: `N∫a³ ≤ 3` is computed by splitting `[0,1]` at `1 - 1/N`. The sum over the bands uses that almost every point is in at most one band.
+* No statement was changed, and nothing from another module was proved again.
