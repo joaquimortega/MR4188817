@@ -10,3 +10,7 @@ Put `m = (a+b)/2`, `L = (b-a)/2`. For `t ∈ [0, L]` compare `∫_{m-t}^{m+t} f`
 `∫f = 2L f(m) + f''(m)L³/3 + ∫ρ`, `((2L)²/24)∫f'' = (L²/6)(2L f''(m) + ∫η) = f''(m)L³/3 + (L²/6)∫η`. The difference is at most `K L⁴/12 + (L²/6)KL² = KL⁴/4 = K(b-a)⁴/64`.
 (The paper first reduces to `[-1,1]`; not needed.)
 Taylor with remainder: `taylor_mean_remainder_bound` (Mathlib) for `x ≥ m`, and for `x ≤ m` apply it to `x ↦ f(2m - x)`; or integrate the bound of `f''` twice.
+
+## Implementation notes
+* All three rules are obtained by integrating bounds of derivatives in `t ∈ [0, (b-a)/2]` (private lemma `abs_le_of_abs_deriv_le`); no Taylor theorem of Mathlib is used.
+* Lemma A.2: the bounds of `∫ρ` and `∫η` of the document are proved in this way, with `η(t)+η(-t)` (bounded by `2Kt` from `|f'''| ≤ K`) in place of `η`. Same constant `1/64`.

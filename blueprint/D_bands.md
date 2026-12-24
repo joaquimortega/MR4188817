@@ -23,3 +23,9 @@ So `S_N - N∫ = ∑_j E_j`, `E_j = rem_j(f(h_j)-I_j) + 6s_j(⅙(f(H_{j-1})+4f(h
 * `j = 1, 2M-1`: `s_j = 0`, `rem_j = r_1 ≤ C₂`; Lemma 6.2 with `ε = r_1/N`. If `M ≥ 2`, `N ≥ 2r_1 + r_M > 2r_1`, so `ε ≤ ½`; if `M = 1`, `N = r_1` and `ε = 1`. (If `M = 1` there is only one band; the printed `S_N` would count it twice, NOTEBOOK.)
 * `2 ≤ j ≤ 2M-2`, `c ∉ (H_j,H_{j-1})`: `rem_j ≤ 5`, `1-max(|H_{j-1}|,|H_j|)² ≥ j*²/(KN)`: the larger one in absolute value is `H_{j*-1}`, and `1-H_{j*-1}² ≥ C₁(j*-1)j*/N ≥ C₁j*²/(2N)` because `j* ≥ 2`. `ε_j ≤ Kj*/N`. Lemma 5.5: `|E_j| ≤ K(j*/N)²(N/j*²)² + Kj*(j*/N)⁴(N/j*²)⁴ = K/j*² + K/j*³ ≤ 2K/j*²`. Sum over `j`: each value of `j*` appears at most twice; `∑1/j² ≤ 2`. (The paper writes `j` for `j*`.)
 * the only `j` with `c ∈ (H_j,H_{j-1})`: Lemma 5.6. `1-c² ≥ 1-max(…)² ≥ j*²/(KN)`; `|E_j| ≤ R_j·Kε_j/(1-c²) ≤ K j*·(j*/N)·(N/j*²) = K`.
+
+## Implementation notes
+* All the estimates are proved for the private function `phi c t = ½ log max((1+t)(1-c), (1-t)(1+c))`, equal to `meanLog p t` for `t ∈ [-1,1]`; the case `c ≥ h+ε` of Lemma 5.5 and the lower cap follow by `phi c (-t) = phi (-c) t`.
+* Constants: `K = 1` in (18), (19), `K = 2` in (20), (21), `K = 5` in Lemma 6.2.
+* Lemma 6.2, `ε ≥ ½`: instead of `∫|f|` the bound `|f| ≤ 2 log 2 - ½ log(1-t) - ½ log(1+t)` is integrated.
+* Proposition 6.1: the bound of `1 - max(|H_{j-1}|,|H_j|)²` uses `exists_one_sub_sq_bounds` (Lemma 4.2) for `H_{j-1}` and `H_j`.
