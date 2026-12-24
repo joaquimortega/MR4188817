@@ -25,7 +25,7 @@ namespace OptimalCondition
 /-- The main estimate: if `q₀` is a point of `𝒫_N` closest to `p`, the sum of `log |p - q|` over the
 other points is `-κN + log √N + O(1)`. -/
 theorem sum_log_erase_closest {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ K : ℝ, 0 < K ∧
-    ∀ (N M : ℕ) (r : ℕ → ℕ) (α β : ℕ → ℝ), 1 ≤ N → Admissible C₁ C₂ N M r →
+    ∀ (N M : ℕ) (r : ℕ → ℕ) (α β : ℕ → ℝ), Admissible C₁ C₂ N M r →
     ∀ p : S2, ∀ q₀ ∈ points N M r α β, (∀ q ∈ points N M r α β, ‖(p : E3) - q₀‖ ≤ ‖(p : E3) - q‖) →
       |∑ q ∈ points N M r α β with q ≠ q₀, Real.log ‖(p : E3) - q‖ + kappa * N -
         Real.log √N| ≤ K := by
@@ -34,7 +34,7 @@ theorem sum_log_erase_closest {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃
 /-- **Theorem 1.11**, (10). At a point of `𝒫_N` both sides of (10) are `-∞`; see
 `remark1_12`. -/
 theorem theorem1_11 {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ K : ℝ, 0 < K ∧
-    ∀ (N M : ℕ) (r : ℕ → ℕ) (α β : ℕ → ℝ), 1 ≤ N → Admissible C₁ C₂ N M r → ∀ p : S2,
+    ∀ (N M : ℕ) (r : ℕ → ℕ) (α β : ℕ → ℝ), Admissible C₁ C₂ N M r → ∀ p : S2,
       √N * infDist (p : E3) (points N M r α β) ≤ K ∧
       ((p : E3) ∉ points N M r α β →
         |∑ q ∈ points N M r α β, Real.log ‖(p : E3) - q‖ + kappa * N -
@@ -43,7 +43,7 @@ theorem theorem1_11 {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ K : ℝ, 
 
 /-- **Theorem 1.11**, (11), without quotients. -/
 theorem theorem1_11_prod {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ K : ℝ, 0 < K ∧
-    ∀ (N M : ℕ) (r : ℕ → ℕ) (α β : ℕ → ℝ), 1 ≤ N → Admissible C₁ C₂ N M r → ∀ p : S2,
+    ∀ (N M : ℕ) (r : ℕ → ℕ) (α β : ℕ → ℝ), Admissible C₁ C₂ N M r → ∀ p : S2,
       K⁻¹ * (Real.exp (-2 * kappa * N) * N * infDist (p : E3) (points N M r α β) ^ 2) ≤
           ∏ q ∈ points N M r α β, ‖(p : E3) - q‖ ^ 2 ∧
         ∏ q ∈ points N M r α β, ‖(p : E3) - q‖ ^ 2 ≤
@@ -52,7 +52,7 @@ theorem theorem1_11_prod {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ K : 
 
 /-- **Remark 1.12.** -/
 theorem remark1_12 {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ K : ℝ, 0 < K ∧
-    ∀ (N M : ℕ) (r : ℕ → ℕ) (α β : ℕ → ℝ), 1 ≤ N → Admissible C₁ C₂ N M r →
+    ∀ (N M : ℕ) (r : ℕ → ℕ) (α β : ℕ → ℝ), Admissible C₁ C₂ N M r →
     ∀ p ∈ points N M r α β,
       K⁻¹ * (Real.exp (-2 * kappa * N) * N) ≤ ∏ q ∈ points N M r α β with q ≠ p, ‖p - q‖ ^ 2 ∧
         ∏ q ∈ points N M r α β with q ≠ p, ‖p - q‖ ^ 2 ≤

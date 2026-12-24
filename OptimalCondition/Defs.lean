@@ -42,15 +42,15 @@ def weylNorm (a : Fin (N + 1) → ℂ) : ℝ :=
   √(∑ i : Fin (N + 1), ((N.choose i : ℝ))⁻¹ * ‖a i‖ ^ 2)
 
 /-- (2) The condition number `μ(g, ζ) = ‖g‖ ‖ζ‖^{N-1} |(Dg(ζ)|_{ζ^⊥})⁻¹|`. The space `ζ^⊥` has
-dimension one, so the norm of the inverse is the inverse of the norm. The value is `∞` if the
-restriction of the derivative vanishes. -/
-def cond (a : Fin (N + 1) → ℂ) (ζ : C2) : ℝ≥0∞ :=
+dimension one, so the norm of the inverse is the inverse of the norm. If `g ≠ 0`,
+the value is `∞` when the restriction of the derivative vanishes. -/
+def condNumber (a : Fin (N + 1) → ℂ) (ζ : C2) : ℝ≥0∞ :=
   ENNReal.ofReal (weylNorm a * ‖ζ‖ ^ (N - 1)) /
     ENNReal.ofReal ‖(fderiv ℂ (homEval a) ζ).comp (Submodule.span ℂ {ζ})ᗮ.subtypeL‖
 
 /-- (3) The normalized condition number `μ_norm(g, ζ) = √N μ(g, ζ)` at a zero `ζ`. -/
 def condNormAt (a : Fin (N + 1) → ℂ) (ζ : C2) : ℝ≥0∞ :=
-  ENNReal.ofReal √N * cond a ζ
+  ENNReal.ofReal √N * condNumber a ζ
 
 /-- The normalized condition number `μ_norm(g)`, the maximum of `μ_norm(g, ζ)` over the zeros. -/
 def condNorm (a : Fin (N + 1) → ℂ) : ℝ≥0∞ :=
@@ -171,7 +171,7 @@ def nEdge (M : ℕ) (r : ℕ → ℕ) (j : ℕ) : ℕ := sixth M r j + sixth M r
 open Classical in
 /-- `n` equidistributed points of the parallel `Q_h`, the first one with longitude `α`. -/
 def circlePts (h : ℝ) (n : ℕ) (α : ℝ) : Finset E3 :=
-  (Finset.range n).image fun i ↦ gamma h (α + 2 * Real.pi * i / n)
+  (Finset.range n).image fun i : ℕ ↦ gamma h (α + 2 * Real.pi * i / n)
 
 open Classical in
 /-- The set `𝒫_N` of Section 4. The longitudes `α_j`, `β_j` of the first point of each parallel are

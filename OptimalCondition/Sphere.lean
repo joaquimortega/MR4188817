@@ -44,6 +44,10 @@ theorem exists_eq_gamma (p : S2) : ∃ φ ∈ Ico 0 (2 * Real.pi), (p : E3) = ga
 theorem height_mem (p : S2) : (p : E3) 2 ∈ Icc (-1 : ℝ) 1 := by
   sorry
 
+/-- The band of all the heights is the sphere. -/
+theorem band_neg_one_one : band (-1) 1 = univ := by
+  sorry
+
 /-- `γ` is continuous in the two variables. -/
 theorem continuous_gamma : Continuous fun x : ℝ × ℝ ↦ gamma x.1 x.2 := by
   sorry

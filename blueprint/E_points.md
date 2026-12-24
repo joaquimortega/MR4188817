@@ -4,20 +4,21 @@ Notation: `g(θ) = |p-γ_h(θ)|`, `F = log g`, `θ_i = α + 2πi/A`, `I_i = [θ_
 
 ## Lemma 5.2, first part
 `g ≥ δv/A > 0`, so `F` is smooth and `∫_0^{2π}F'' = 0` (`F'` is periodic). Lemma A.2 in each `I_i` (length `2π/A`), multiplied by `A/2π`:
-`|F(θ_i) - (A/2π)∫_{I_i}F + (π/12A)·… ∫_{I_i}F''| ≤ (A/2π)(2π/A)⁴/64 · sup_{I_i}|F'''| ≤ K A⁻³ sup_{I_i}(v/g + R/g³)`, `R = bigR c h`, by Lemma 5.1. The terms with `F''` have the same coefficient in all the intervals, and add up to zero.
+`|F(θ_i) - (A/2π)∫_{I_i}F + (π/(12A))∫_{I_i}F''| ≤ (A/2π)(2π/A)⁴/64 · sup_{I_i}|F'''| ≤ K A⁻³ sup_{I_i}(v/g + R/g³)`, `R = bigR c h`, by Lemma 5.1. The terms with `F''` have the same coefficient in all the intervals, and add up to zero.
 In `I_i`: `max g ≤ min g + 2πv/A ≤ (1+2π/δ) min g`. So `sup_{I_i}(v/g+R/g³) ≤ (1+2π/δ)³ (A/2π)∫_{I_i}(v/g+R/g³)`. Sum: `K A⁻²∫_0^{2π}(v/g + R/g³)`. `iteratedDerivWithin` is `iteratedDeriv` because `F` is smooth.
 
 ## Lemma 5.2, second part
 `q = γ_t(θ)` in the band, `q' = γ_h(θ)`: `|q-q'| = D(t,h) ≤ 2|t-h|/v ≤ 2(b-a)/v ≤ 2K₀v/A` (`parDist_mul_le`; the paper uses Lemma 4.1). `q'` is in the band. Then `|p-q| ≤ |p-q'| + 2K₀v/A ≤ (1+2K₀/δ)|p-q'|` and the same with `q, q'` exchanged. By `setIntegral_band` and `σ(B) = (b-a)/2`: `σ(B)⁻¹∫_B|p-q|^{-s} = (2π(b-a))⁻¹∫_a^b∫_0^{2π}|p-γ_t(θ)|^{-s}dθdt`, and each inner integral is comparable with `∫|p-γ_h(θ)|^{-s}dθ`, constant `(1+2K₀/δ)^s`. Integrability: `|p-q| ≥ δv/A` in the band, bounded continuous function.
 
 ## Lemma 6.4
-`g ≥ δ/√N ≥ (δ/K)v/A·…`: from `√N v ≤ KA` one has `v/A ≤ K/√N`, so `g ≥ (δ/K)(v/A)`: first part of Lemma 5.2 with `δ/K`. It remains to bound `A⁻²(v∮1/g + R∮1/g³)`:
+From `√N v ≤ KA` one has `v/A ≤ K/√N`, so `g ≥ (δ/K)(v/A)`: first part of Lemma 5.2 with `δ/K`. (The upper bound of `A` is not needed.) It remains to bound `A⁻²(v∮1/g + R∮1/g³)`:
 `A⁻²v∮1/g ≤ A⁻²v·2π√N/δ ≤ 2πK/(δA)`. `A⁻²R∮1/g³ ≤ A⁻²v²(6u+8v)(√N/δ)∮1/g²`, `∮1/g² = π/|h-c|` (Lemma 5.4; `h ≠ c` because `D ≥ δ/√N > 0`), `|h-c| ≥ D(u+v)/2 ≥ δ(u+v)/(2√N)` (`parDist_mul_le`), and `v²/A² ≤ K²/N`: the product is at most `(K²/N)·8(u+v)·(√N/δ)·2π√N/(δ(u+v)) = 16πK²/δ²`.
 
 ## Lemma 6.3
+**Almost everywhere.** `p` can be in `Q_h`; then `g(θ) = 0` at one `θ` modulo `2π`, and there `log(√N g) = 0` in Lean. The inequalities and identities for the logarithm in 3, 4 and 6 are for `sin((φ-θ)/2) ≠ 0`; the other `θ` are countable: use `intervalIntegral.integral_mono_ae`, `integral_congr_ae`.
 Hypotheses: `A/K ≤ √N v ≤ KA`, `D ≤ K/√N`, `q_i = γ_h(θ_i)`, `q_{i₀}` closest to `p`. `p = γ_c(φ)`. Let `k(i) = min(|i-i₀|, A-|i-i₀|)` be the cyclic distance.
 1. `|p-q_i| ≥ ½|q_i-q_{i₀}| = v|sin(π(i-i₀)/A)| ≥ 2v k(i)/A ≥ 2k(i)/(K√N)` (`|q_i-q_{i₀}| ≤ |q_i-p|+|p-q_{i₀}| ≤ 2|p-q_i|`; Jordan's inequality).
-2. `|p-q_i| ≤ D + v|φ-θ_i|…`: `|p-q_i| ≤ |p-γ_h(φ)| + |γ_h(φ)-q_{i₀}| + |q_{i₀}-q_i|`, with `|p-γ_h(φ)| = D`. Some `q_j` has `|γ_h(φ)-q_j| ≤ πv/A ≤ πK/√N`, so `|p-q_{i₀}| ≤ (1+π)K/√N` and `|p-q_i| ≤ (1+π)K/√N + 2πk(i)K/√N`.
+2. `|p-q_i| ≤ |p-γ_h(φ)| + |γ_h(φ)-q_{i₀}| + |q_{i₀}-q_i|`, with `|p-γ_h(φ)| = D`. Some `q_j` has `|γ_h(φ)-q_j| ≤ πv/A ≤ πK/√N`, so `|p-q_{i₀}| ≤ (1+π)K/√N` and `|p-q_i| ≤ (1+π)K/√N + 2πk(i)K/√N`.
 3. **(27), for every `i`**: `|(A/2π)∫_{I_i}log(√N g)| ≤ K'(1+k(i))`. Upper bound of the logarithm: `√N g ≤ K'(1+k(i))` by 2. Lower bound: for all `θ`, `|γ_h(φ)-γ_h(θ)| ≤ |γ_h(φ)-p|+|p-γ_h(θ)| = D + g ≤ 2g`; so `√N g ≥ √N v|sin((φ-θ)/2)| ≥ (A/K)|sin((φ-θ)/2)|`. And for every interval `I` of length `2π/A` and every `φ`:
    `(A/2π)∫_I log⁻(A|sin((φ-θ)/2)|)dθ ≤ K'` (**S**).
    Proof of (S): by periodicity `I ⊂ [φ-2π, φ+2π]`; there `|sin(x/2)| ≥ min_{k=-1,0,1}|x-2πk|/π`, so `log⁻(A|sin(x/2)|) ≤ ∑_k log⁻(A|x-2πk|/π)`, and `∫_ℝ log⁻(A|x|/π)dx = 2π/A`. Total at most `3`.

@@ -54,6 +54,25 @@ theorem parDist_eq {c h : ℝ} (hc : c ∈ Icc (-1 : ℝ) 1) (hh : h ∈ Icc (-1
     ‖gamma c φ - gamma h φ‖ = parDist c h := by
   sorry
 
+/-- The distance of the parallels is symmetric. -/
+theorem parDist_comm (c h : ℝ) : parDist c h = parDist h c := by simp [parDist, mul_comm]
+
+/-- The reflection `h ↦ -h` preserves the distance of the parallels. -/
+theorem parDist_neg (c h : ℝ) : parDist (-c) (-h) = parDist c h := by simp [parDist]
+
+/-- `γ_h` is Lipschitz with constant `√(1-h²)`. -/
+theorem norm_gamma_sub_same_le {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) (φ θ : ℝ) :
+    ‖gamma h φ - gamma h θ‖ ≤ √(1 - h ^ 2) * |φ - θ| := by
+  sorry
+
+/-- Among `A` equidistributed points of `Q_h` there is one at distance at most `π √(1-h²) / A` of a
+given point of the parallel. -/
+theorem exists_norm_gamma_sub_le {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) {A : ℕ} (hA : 1 ≤ A)
+    (α φ : ℝ) :
+    ∃ i < A, ‖gamma h φ - gamma h (α + 2 * Real.pi * i / A)‖ ≤
+      √(1 - h ^ 2) * Real.pi / A := by
+  sorry
+
 /-- The upper bound of Lemma 4.1, for all the heights:
 `dist(Q_c, Q_h) (√(1-c²) + √(1-h²)) ≤ 2 |h - c|`. -/
 theorem parDist_mul_le {c h : ℝ} (hc : c ∈ Icc (-1 : ℝ) 1) (hh : h ∈ Icc (-1 : ℝ) 1) :
@@ -101,13 +120,13 @@ theorem lemma5_3 (p : S2) {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) :
   sorry
 
 /-- **Lemma 5.3**, the case `h ≥ c`. -/
-theorem lemma5_3_of_le (p : S2) {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) (h1 : -1 < h)
+theorem lemma5_3_of_le (p : S2) {h : ℝ} (hh : h ∈ Ioc (-1 : ℝ) 1)
     (hc : (p : E3) 2 < 1) (hle : (p : E3) 2 ≤ h) :
     meanLog p h = 1 / 2 * (Real.log (1 + h) + Real.log (1 - (p : E3) 2)) := by
   sorry
 
 /-- **Lemma 5.3**, the case `h ≤ c`. -/
-theorem lemma5_3_of_ge (p : S2) {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) (h1 : h < 1)
+theorem lemma5_3_of_ge (p : S2) {h : ℝ} (hh : h ∈ Ico (-1 : ℝ) 1)
     (hc : -1 < (p : E3) 2) (hle : h ≤ (p : E3) 2) :
     meanLog p h = 1 / 2 * (Real.log (1 - h) + Real.log (1 + (p : E3) 2)) := by
   sorry

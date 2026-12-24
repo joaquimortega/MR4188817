@@ -1,6 +1,7 @@
 # F. Theorem 1.11 — `Atomization`
-**`sum_log_erase_closest`.** Let `q₀ ∈ 𝒫_N` be a point closest to `p`, in the parallel `Q⁰`. `|p-q₀| ≤ K/√N` (`points_dense`). For a parallel `Q` with height `x` and `A` points put `D_Q = ∑_{q ∈ Q∩𝒫_N}log|p-q| - A f_p(x)` (`log 0 = 0` if `p ∈ Q∩𝒫_N`). By `sum_points` and Proposition 6.1 and `integral_log_norm_sub`:
+**`sum_log_erase_closest`.** Let `q₀ ∈ 𝒫_N` be a point closest to `p`, in the parallel `Q⁰`. `|p-q₀| ≤ K/√N` (`points_dense`). For a parallel `Q` with height `x` and `A` points put `D_Q = ∑_{q ∈ Q∩𝒫_N}log|p-q| - A f_p(x)`. By `sum_points` and Proposition 6.1 and `integral_log_norm_sub`:
 `∑_{q ≠ q₀}log|p-q| + κN - log√N = O(1) + ∑_{Q ≠ Q⁰}D_Q + [∑_{q ∈ Q⁰, q ≠ q₀}log|p-q| - A⁰f_p(x⁰) - log√N]`.
+* *In Lean*: `sum_points` with `F(q) = if q = q₀ then 0 else log‖p-q‖`. `q₀ = γ_{x⁰}(θ_{i₀})` in one parallel (membership in `points`); the points with other indices of `Q⁰` are different from `q₀` (`exists_separation_same`), and those of the other parallels too (different heights). So the sum over `Q⁰` is the sum over `(range A).erase i₀` of `lemma6_3`. If `p ∈ 𝒫_N`, then `q₀ = p`, and `p ∉ Q∩𝒫_N` for `Q ≠ Q⁰`.
 * The bracket is `O(1)` by Lemma 6.3: `p` is at distance at most `K/√N` of `Q⁰`, and `q₀` is the closest point of `Q⁰∩𝒫_N`.
 * `p ∈ B_ℓ` for some `ℓ`. The parallels `Q ≠ Q⁰` with `|j-ℓ| ≥ 2` (and `j ≠ 1, 2M-1` for the `h_j`): Lemma 6.5; the sum of the absolute values is `O(1)`, so `Q⁰` can be left out of it.
 * The other ones (`h_j` with `|j-ℓ| ≤ 1` or `j ∈ {1,2M-1}`; `H_j` with `|j-ℓ| ≤ 1`): at most 8. Claim: **`|D_Q| ≤ K` for every `Q ≠ Q⁰`** with `A ≥ 1`.

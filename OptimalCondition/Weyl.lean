@@ -5,6 +5,7 @@ Authors: Joaquim Ortega-Cerdà
 -/
 module
 
+public import OptimalCondition.SolutionMap
 public import OptimalCondition.Sphere
 
 /-!
@@ -21,7 +22,7 @@ open scoped ENNReal Polynomial
 namespace OptimalCondition
 
 /-- (4) `μ_norm(P, z) = √N ‖P‖ (1 + |z|²)^{N/2-1} / |P'(z)|`, for a zero `z` of `P`. -/
-theorem muNormAt_eq {P : ℂ[X]} (hP : 1 ≤ P.natDegree) {z : ℂ} (hz : P.eval z = 0) :
+theorem muNormAt_eq {P : ℂ[X]} {z : ℂ} (hz : P.eval z = 0) :
     muNormAt P z =
       ENNReal.ofReal (√P.natDegree * weylNorm (coeffs P) *
         (1 + ‖z‖ ^ 2) ^ ((P.natDegree : ℝ) / 2 - 1)) /
@@ -29,13 +30,19 @@ theorem muNormAt_eq {P : ℂ[X]} (hP : 1 ≤ P.natDegree) {z : ℂ} (hz : P.eval
   sorry
 
 /-- `μ_norm(P)` is the maximum of `μ_norm(P, z)` over the zeros of `P`. -/
-theorem muNorm_eq_iSup {P : ℂ[X]} (hP : 1 ≤ P.natDegree) :
+theorem muNorm_eq_iSup (P : ℂ[X]) :
     muNorm P = ⨆ z ∈ P.roots.toFinset, muNormAt P z := by
   sorry
 
 /-- `μ_norm(P, z) = ∞` if and only if `z` is a multiple zero. -/
-theorem muNormAt_eq_top_iff {P : ℂ[X]} (hP : 1 ≤ P.natDegree) {z : ℂ} (hz : P.eval z = 0) :
+theorem muNormAt_eq_top_iff {P : ℂ[X]} (hP : P ≠ 0) {z : ℂ} (hz : P.eval z = 0) :
     muNormAt P z = ∞ ↔ P.derivative.eval z = 0 := by
+  sorry
+
+/-- (5) The condition number of `z^N - 1` is the same at all the zeros. -/
+theorem muNormAt_X_pow_sub_one {N : ℕ} (hN : 1 ≤ N) {z : ℂ} (hz : z ^ N = 1) :
+    muNormAt (Polynomial.X ^ N - 1) z =
+      ENNReal.ofReal ((2 : ℝ) ^ ((N : ℝ) / 2 - 1 / 2) / √N) := by
   sorry
 
 /-- (5) The condition number of `z^N - 1`. -/
@@ -78,7 +85,7 @@ theorem muNormAt_prod {N : ℕ} (z : Fin N → ℂ) (i : Fin N) :
   sorry
 
 /-- (7) The formula for `μ_norm(P)`. -/
-theorem muNorm_prod {N : ℕ} (hN : 1 ≤ N) (z : Fin N → ℂ) :
+theorem muNorm_prod {N : ℕ} (z : Fin N → ℂ) :
     muNorm (∏ j, (Polynomial.X - Polynomial.C (z j))) =
       ⨆ i, ENNReal.ofReal (1 / 2 * √(N * (N + 1)) *
         √(∫ p : S2, ∏ j, ‖(p : E3) - stereo (z j)‖ ^ 2 ∂sigma)) /

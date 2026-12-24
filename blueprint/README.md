@@ -21,7 +21,7 @@ Defs ─┬─ Quadrature ──────────────┐
       │          │            └─ PointsToParallel┬─ Near ────────────┤
       │          │                               └─ Far ─────────────┴─ Atomization ─┐
       │          └─ Weyl ─ Energy ────────────────────────────────────────────────────┴─ Main
-      └─ SolutionMap
+      └─ SolutionMap (imported also by Weyl)
 ```
 
 No result from the literature is a hypothesis. The results quoted by the paper and proved here: (2) (Shub–Smale I), (4), (6)–(7) (Shub–Smale III, Prop. 2), Theorem 1.4 (Shub–Smale III), the lower bound of (8) (Wagner, Brauchart and others) and the two integrals of Gradshteyn–Ryzhik.

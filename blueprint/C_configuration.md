@@ -9,7 +9,7 @@ Write `R_j = symmR M r j`, `j* = min(j, 2M-j)` for `1 ≤ j ≤ 2M-1`, `H_j = he
 
 **Lemma 4.2.** For `j ≤ M`, `0 ≤ h_j`, so `1-h_j ≤ 1-h_j² ≤ 2(1-h_j)` and `C₁j²/N ≤ 1-h_j² ≤ 2C₂j²/N`; divide by `r_j ∈ [C₁j, C₂j]`: `√C₁/C₂ · 1/√N ≤ … ≤ √(2C₂)/C₁ · 1/√N`. For `j > M` symmetry (`R_{2M-j} = R_j`).
 For `H_j`: put `j° = min(j, 2M-1-j) ≥ 1` (for `1 ≤ j ≤ 2M-2`); `|H_j| = H_{j°}`, `H_{j°} ≥ 0` (as `j° ≤ M-1`), `C₁j°(j°+1)/N ≤ 1-H_j² ≤ 2C₂j°(j°+1)/N`, and `j° ≤ j* ≤ j°+1 ≤ 2j°`.
-A useful private form: `(j*)²/(KN) ≤ 1-h_j² ≤ K(j*)²/N`, `(j*)²/(KN) ≤ 1-H_j² ≤ K(j*)²/N`, `j*/K ≤ R_j ≤ Kj*`. `lemma4_2_div` follows; for `H_{j-1}`, `2 ≤ j ≤ 2M-1`, use the symmetry `j ↦ 2M-j`.
+Public form (`exists_one_sub_sq_bounds`; the third part because `1-t² ≤ 1-min(|H_{j-1}|,|H_j|)²` if the band does not contain `0`, and `1 ≤ C₂M²/N` if `j = M`; for `j = 1` use `1-t² ≤ 2(1-H_1)`): `(j*)²/(KN) ≤ 1-h_j² ≤ K(j*)²/N`, `(j*)²/(KN) ≤ 1-H_j² ≤ K(j*)²/N`, `j*/K ≤ R_j ≤ Kj*`. `lemma4_2_div` follows; for `H_{j-1}`, `2 ≤ j ≤ 2M-1`, use the symmetry `j ↦ 2M-j`.
 
 **Lemma 4.3.** `|H_{j-1}-h_j| = |H_j-h_j| = R_j/N`. Upper bound: `parDist_mul_le`: `D ≤ 2(R_j/N)/√(1-h_j²) ≤ K/√N`. Lower bound: `D ≥ |x-y|/√(1-xy)` (`abs_sub_le_parDist_mul`), with `y = h_j`, `x = H_{j-1}` or `H_j`, and `1-xy ≤ K j*²/N`:
 if `j < M`, `H_{j-1} > h_j > H_j ≥ 0` and `1-xy ≤ 1-min(x,y)² ≤ K j*²/N`; `j = M`: `y = 0`, `1-xy = 1 ≤ K M²/N` by `N ≤ C₂M²`; `j > M` symmetry. (No smallness of `R_j/N` is needed; the paper applies Lemma 4.1, which has the condition `|h-c| ≤ 1/4`, NOTEBOOK.)

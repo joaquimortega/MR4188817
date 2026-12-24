@@ -18,6 +18,14 @@ open MeasureTheory Set
 
 namespace OptimalCondition
 
+/-- The parallel is divided in `A` arcs of angle `2π/A`, centered at the points. -/
+theorem natCast_mul_meanLog_eq_sum (p : S2) {h : ℝ} (hh : h ∈ Icc (-1 : ℝ) 1) {A : ℕ} (hA : 1 ≤ A)
+    (α : ℝ) :
+    A * meanLog p h = ∑ i ∈ Finset.range A, A / (2 * Real.pi) *
+      ∫ θ in (α + 2 * Real.pi * i / A - Real.pi / A)..(α + 2 * Real.pi * i / A + Real.pi / A),
+        Real.log ‖(p : E3) - gamma h θ‖ := by
+  sorry
+
 /-- **Lemma 5.2**, first part (17). The hypothesis says that `dist(p, Q_h) ≥ δ √(1-h²) / A`; the
 constant depends only on `δ`. -/
 theorem lemma5_2 {δ : ℝ} (hδ : 0 < δ) : ∃ K : ℝ, 0 < K ∧ ∀ (p : S2) (h : ℝ) (A : ℕ) (α : ℝ),

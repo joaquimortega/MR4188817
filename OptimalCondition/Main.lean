@@ -52,7 +52,7 @@ theorem Admissible.optPoly_roots {C₁ C₂ : ℝ} (hC₁ : 0 < C₁) {N M : ℕ
 /-- **Theorem 1.8**, for one `N`: the constant depends only on the constants of the admissible
 integers. -/
 theorem theorem1_8_uniform {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ C : ℝ, 0 < C ∧
-    ∀ (N M : ℕ) (r : ℕ → ℕ), 1 ≤ N → Admissible C₁ C₂ N M r →
+    ∀ (N M : ℕ) (r : ℕ → ℕ), Admissible C₁ C₂ N M r →
       muNorm (optPoly N M r) ≤ ENNReal.ofReal (C * √N) := by
   sorry
 

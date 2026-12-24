@@ -67,8 +67,8 @@ theorem lemma5_6_simpson : ∃ K : ℝ, 0 < K ∧ ∀ (p : S2) (h ε : ℝ), 0 <
   sorry
 
 /-- **Lemma 6.2**: the two polar caps `⟨w, e₃⟩ ≥ 1 - 2ε` and `⟨w, e₃⟩ ≤ -1 + 2ε`. In the paper
-`ε = σ(B₁) = r₁/N`. For `ε = 1` the cap is the sphere. -/
-theorem lemma6_2 : ∃ K : ℝ, 0 < K ∧ ∀ (p : S2) (ε : ℝ), 0 < ε → ε ≤ 1 / 2 ∨ ε = 1 →
+`ε = σ(B₁) = r₁/N`. -/
+theorem lemma6_2 : ∃ K : ℝ, 0 < K ∧ ∀ (p : S2) (ε : ℝ), 0 < ε → ε ≤ 1 →
     |meanLog p (1 - ε) - 1 / ε * ∫ w in band (1 - 2 * ε) 1, Real.log ‖(p : E3) - w‖ ∂sigma| ≤ K ∧
     |meanLog p (-1 + ε) -
         1 / ε * ∫ w in band (-1) (-1 + 2 * ε), Real.log ‖(p : E3) - w‖ ∂sigma| ≤ K := by

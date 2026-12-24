@@ -24,12 +24,19 @@ namespace OptimalCondition
 
 variable {N : ℕ}
 
+/-- The norm of the restriction of a linear form `L` to the line `ζ^⊥`, which is spanned by
+`ζ' = (conj ζ₁, -conj ζ₀)`, is `|L ζ'| / ‖ζ‖`. -/
+theorem norm_comp_subtypeL_orthogonal (L : C2 →L[ℂ] ℂ) {ζ : C2} (hζ : ζ ≠ 0) :
+    ‖L.comp (Submodule.span ℂ {ζ})ᗮ.subtypeL‖ =
+      ‖L !₂[starRingEnd ℂ (ζ 1), -starRingEnd ℂ (ζ 0)]‖ / ‖ζ‖ := by
+  sorry
+
 /-- (2) **The solution map.** Let `ζ ≠ 0` be a zero of the polynomial with coefficients `a`, and
 suppose that `Dg(ζ)` does not vanish on `ζ^⊥`. The points of the projective line near `ζ` are
 represented by the vectors of `ζ + ζ^⊥`; in this chart the Fubini–Study norm at `ζ` is `‖w‖ / ‖ζ‖`.
 There is a unique solution map `Sol` near `a`, it is differentiable, and the norm of its derivative,
 multiplied by `‖g‖`, is `μ(g, ζ)`. -/
-theorem exists_solutionMap (hN : 1 ≤ N) (a : Fin (N + 1) → ℂ) {ζ : C2} (hζ : ζ ≠ 0)
+theorem exists_solutionMap (a : Fin (N + 1) → ℂ) {ζ : C2} (hζ : ζ ≠ 0)
     (hz : homEval a ζ = 0)
     (hD : (fderiv ℂ (homEval a) ζ).comp (Submodule.span ℂ {ζ})ᗮ.subtypeL ≠ 0) :
     ∃ (Sol : (Fin (N + 1) → ℂ) → C2) (L : (Fin (N + 1) → ℂ) →L[ℂ] C2),
@@ -37,7 +44,7 @@ theorem exists_solutionMap (hN : 1 ≤ N) (a : Fin (N + 1) → ℂ) {ζ : C2} (h
       (∀ᶠ b in 𝓝 a, homEval b (Sol b) = 0 ∧ Sol b - ζ ∈ (Submodule.span ℂ {ζ})ᗮ) ∧
       (∀ᶠ x : (Fin (N + 1) → ℂ) × C2 in 𝓝 (a, ζ), x.2 - ζ ∈ (Submodule.span ℂ {ζ})ᗮ →
         homEval x.1 x.2 = 0 → x.2 = Sol x.1) ∧
-      cond a ζ = ENNReal.ofReal (weylNorm a) *
+      condNumber a ζ = ENNReal.ofReal (weylNorm a) *
         ⨆ (b : Fin (N + 1) → ℂ) (_ : weylNorm b ≤ 1), ENNReal.ofReal (‖L b‖ / ‖ζ‖) := by
   sorry
 

@@ -53,7 +53,7 @@ theorem lemma1_1 : ∃ C : ℝ, 0 < C ∧ ∀ P : ℂ[X], 1 ≤ P.natDegree →
 
 /-- **Theorem 1.4** (Shub and Smale). If `ℰ(ẑ₁, …, ẑ_N) ≤ ℰ_N + c log N`, then the polynomial with
 zeros `z₁, …, z_N` satisfies `μ_norm(P) ≤ √(N^{1+c} (N+1))`. -/
-theorem theorem1_4 {N : ℕ} (hN : 1 ≤ N) (c : ℝ) (z : Fin N → ℂ) (hz : Function.Injective z)
+theorem theorem1_4 {N : ℕ} (c : ℝ) (z : Fin N → ℂ) (hz : Function.Injective z)
     (hE : logEnergy (fun i ↦ stereo (z i)) ≤ minEnergy N + c * Real.log N) :
     muNorm (∏ j, (Polynomial.X - Polynomial.C (z j))) ≤
       ENNReal.ofReal √((N : ℝ) ^ (1 + c) * (N + 1)) := by

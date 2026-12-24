@@ -1,7 +1,7 @@
 # B. The sphere and its parallels — `Sphere`, `Parallel`
 
 ## `Sphere`
-**Cylindrical coordinates** (`lintegral_sigma`). `../MR2726443/FeketeSphere/SphereTwo/Coordinates.lean` proves `∫ g dσ_surface = ∫_{-π}^{π}∫_0^π g(sphPt φ θ) sin θ dθ dφ` for `toSphere` (`lintegral_surface_two`) and the area `4π`. Copy the file (with its private lemmas; it imports `TauCeti.MeasureTheory.Constructions.HaarToSphere`; provenance line, `VENDORED.md`), then substitute `t = cos θ` (`lintegral_image_eq_lintegral_abs_deriv_mul` on `Ioo 0 π`, `cos` is injective with derivative `-sin θ`, `√(1-t²) = sin θ`), and shift the longitude by the period (`f(gamma t ·)` is `2π`-periodic). Tonelli to exchange `φ` and `t` (measurability from `continuous_gamma`).
+**Cylindrical coordinates** (`lintegral_sigma`). `../MR2726443/FeketeSphere/SphereTwo/Coordinates.lean` proves `∫ g dσ_surface = ∫_{-π}^{π}∫_0^π g(sphPt φ θ) sin θ dθ dφ` for `toSphere` (`lintegral_surface_two`) and the area `4π`. Copy only `sphPt`, `lintegral_three`, `lintegral_plane`, `lintegral_halfPlane`, `lintegral_eq_lintegral_sphPt`, `lintegral_surface_two` (the file itself imports a long chain, `FeketeSphere.CapMeasure`) and `measurePreserving_sphereMap` of `Sphere/Surface.lean`, to `OptimalCondition/SphereCoordinates.lean`, with `TauCeti.MeasureTheory.Constructions.HaarToSphere` as import and `volume.toSphere` in place of `surface 2`; provenance line, `VENDORED.md`, then substitute `t = cos θ` (`lintegral_image_eq_lintegral_abs_deriv_mul` on `Ioo 0 π`, `cos` is injective with derivative `-sin θ`, `√(1-t²) = sin θ`), and shift the longitude by the period (`f(gamma t ·)` is `2π`-periodic). Tonelli to exchange `φ` and `t` (measurability from `continuous_gamma`).
 `exists_eq_gamma`: `a² + b² = 1 - c²`; write `a + ib = |a+ib| e^{iφ}` (`Complex.arg`, shifted to `[0,2π)`).
 `setIntegral_band`: `f 1_{t ∈ [a,b]}`; positive and negative parts, or `integral_prod` for the image measure: from `lintegral_sigma` the map `(t,θ) ↦ gamma t θ` pushes `(4π)⁻¹ dt dθ` on `(-1,1]×(0,2π]` to `σ` (as measures of `E3`). This form of the statement is the most useful one: prove it as a private lemma and deduce everything (integrability included) from `integral_map`, `integrable_map_measure`.
 `sigma_real_band`: `f = 1`. `sigma_height_eq`: the band `[a,a]` if `|a| ≤ 1`, empty otherwise.
@@ -18,7 +18,7 @@
 **The identity**: `(1-hc-uv)(1-hc+uv) = (1-hc)² - (1-c²)(1-h²) = (h-c)²`, i.e. `D²(1 - hc + uv) = 2(h-c)²`. (*)
 * `parDist_mul_le`: `(u+v)² = 2 - h² - c² + 2uv ≤ 2(1-hc+uv)` because `2hc ≤ h²+c²`. So `D²(u+v)² ≤ 4(h-c)²`.
 * `abs_sub_le_parDist_mul`: `uv ≤ 1-hc`, so by (*) `2(h-c)² ≤ 2D²(1-hc)`.
-* `abs_sqrt_sub_sqrt_le`: `(u-v)² = 2 - c² - h² - 2uv ≤ 2 - 2hc - 2uv + ...`; precisely `D² = (u-v)² + (h-c)²`.
+* `abs_sqrt_sub_sqrt_le`: `D² = (u-v)² + (h-c)²`.
 * `parDist_mono`: put `t = cos a`, … (`Real.arccos`): `D(cos a, cos b)² = 2 - 2cos(a-b)`, and `0 ≤ |a_y - a_x| ≤ |a_c - a_t| ≤ π`; `cos` decreases on `[0,π]`.
 * `lemma4_1`: upper bound: `D ≤ 2|h-c|/(u+v) ≤ 2|h-c|/v`. Lower bound: `|h-c| ≤ D√(1-hc)`; if `hc ≥ 0`, `|h| ≤ |c|` gives `hc ≥ h²`, `1-hc ≤ v²`. If `hc < 0`: `|h|+|c| ≤ 1/4`, so `1-hc ≤ 2` and `v² ≥ 15/16`. Third claim: `u ≤ v`. (The paper uses the arc sine and the mean value theorem; the identity (*) replaces it, and gives inequalities without the condition `|h-c| ≤ 1/4`, which are needed. NOTEBOOK S-entry.)
 

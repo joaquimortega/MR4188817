@@ -6,14 +6,14 @@
 `integral_meanLog`: `a=-1`, `b=1`, `integral_log_norm_sub`.
 So the average over the band `[h-ε,h+ε]` is `(1/ε)∫_B log = (2ε)⁻¹∫_{h-ε}^{h+ε} f`.
 
-**Lemma 5.5.** If `c ≤ h-ε`, on `[h-ε,h+ε]` `f` is `g(t) = ½(log(1+t)+log(1-c))` (note `c < 1`), smooth for `t > -1`, `|g''| = ½(1+t)⁻²`, `|g''''| = 3(1+t)⁻⁴`; if `c ≥ h+ε`, the same with `1-t`. Let `m = max(|h-ε|,|h+ε|) < 1`; `1±t ≥ 1-m`. Midpoint rule: error of the average `≤ (2ε)²/24 · ½(1-m)⁻²`. Simpson: `≤ (2ε)⁴/2880 · 3(1-m)⁻⁴`. And `1-m² ≤ 2(1-m)`, so `(1-m)⁻² ≤ 4(1-m²)⁻²`. `c` can be an end point: the formula of `f` holds up to `t = c`.
+**Lemma 5.5.** If `c ≤ h-ε`, on `[h-ε,h+ε]` `f` is `g(t) = ½(log(1+t)+log(1-c))` (note `c < 1`), smooth for `t > -1`, `|g''| = ½(1+t)⁻²`, `|g''''| = 3(1+t)⁻⁴`; if `c ≥ h+ε`, the same with `1-t`. Let `m = max(|h-ε|,|h+ε|) < 1`; `1±t ≥ 1-m`. Midpoint rule: error of the average `≤ (2ε)²/24 · ½(1-m)⁻²`. Simpson: `≤ (2ε)⁴/2880 · 3(1-m)⁻⁴`. And `1-m² ≤ 2(1-m)`, so `(1-m)⁻² ≤ 4(1-m²)⁻²`, `(1-m)⁻⁴ ≤ 16(1-m²)⁻⁴`. `c` can be an end point: the formula of `f` holds up to `t = c`.
 
 **Lemma 5.6.** `f` is Lipschitz on `[h-ε,h+ε]` with constant `L = (1-c²)⁻¹`: for `t < c` the slope is `-½(1-t)⁻¹`, at most `½(1-c)⁻¹`; for `t > c`, `½(1+t)⁻¹ ≤ ½(1+c)⁻¹`; the sum `½(1-c)⁻¹+½(1+c)⁻¹ = (1-c²)⁻¹`. (In Lean: `|log x - log y| ≤ |x-y|/min(x,y)`.) So `|f(t)-f(h)| ≤ Lε` for `t` in the band, the same with the values at `h±ε`, and both differences are at most `2Lε`. (The paper treats Simpson's rule as a mean of the midpoint and the trapezoidal rules; the same estimate.)
 
-**Lemma 6.2.** `ε ≤ ½`. Write `t = 1-x`, `c = 1-y`, `f = ½log max((2-x)y, x(2-y))`, `x ∈ [0,2ε]`.
+**Lemma 6.2.** `ε ≤ 1`. *First case, `ε ≤ ½`.* Write `t = 1-x`, `c = 1-y`, `f = ½log max((2-x)y, x(2-y))`, `x ∈ [0,2ε]`.
 If `c ≤ 1-2ε` (`y ≥ 2ε`; the case `p ∉ B₁`): `f(t) = ½(log(1+t)+log(1-c))` with `1+t ∈ [1,2]`: the difference between `f(1-ε)` and the average is at most `½log 2`.
 If `c > 1-2ε`: `x,y ∈ [0,2ε] ⊂ [0,1]`, `2-x, 2-y ∈ [1,2]`, so `½log max(x,y) ≤ f ≤ ½log max(x,y) + ½log 2` (for `x > 0`). `log x ≤ log max(x,y) ≤ log 2ε`; the average over `x ∈ [0,2ε]` of `log x` is `log 2ε - 1`; at `x = ε`: `log ε ≤ · ≤ log 2ε`. So the difference is at most `½(1+log 2)`.
-The paper says "it is a little longer computation"; this is one. `ε = 1`: the cap is the sphere, `f(0) = ½log(1+|c|) ∈ [0,½log 2]` and the average is `-κ`.
+The paper says "it is a little longer computation"; this is one. *Second case, `½ ≤ ε ≤ 1`*: `max((1+t)(1-c),(1-t)(1+c)) ≥ 1-tc ≥ 1-|t|`, so `½log(1-|t|) ≤ f(t) ≤ log 2`. The average is at most `(2ε)⁻¹∫_{-1}^1|f| ≤ 2log 2+1` in absolute value (`2ε ≥ 1`), and `|f(1-ε)| ≤ (3/2)log 2` because `1-|1-ε| = ε ≥ ½`.
 Second claim: the reflection `(a,b,c) ↦ (a,b,-c)`: with the formula of Lemma 5.3, `f_{p'}(-t) = f_p(t)`. (Do the estimate for the function `½log(1-tc+|t-c|)`, `c ∈ [-1,1]`, and then use it for `c` and `-c`.)
 
 **Proposition 6.1.** `ε_j = R_j/N`, `I_j = (1/ε_j)∫_{B_j}log|p-q|dσ`; `N∫log|p-q|dσ = ∑_{j=1}^{2M-1} R_j I_j` (adjacent intervals, `intervalIntegral.sum_integral_adjacent_intervals`; `B_j` has heights `[h_j-ε_j, h_j+ε_j]`).

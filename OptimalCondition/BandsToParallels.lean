@@ -26,7 +26,7 @@ def parallelSum (N M : ℕ) (r : ℕ → ℕ) (p : E3) : ℝ :=
 
 /-- **Proposition 6.1.** -/
 theorem proposition6_1 {C₁ : ℝ} (hC₁ : 0 < C₁) (C₂ : ℝ) : ∃ K : ℝ, 0 < K ∧
-    ∀ (N M : ℕ) (r : ℕ → ℕ), 1 ≤ N → Admissible C₁ C₂ N M r → ∀ p : S2,
+    ∀ (N M : ℕ) (r : ℕ → ℕ), Admissible C₁ C₂ N M r → ∀ p : S2,
       |parallelSum N M r p - N * ∫ q : S2, Real.log ‖(p : E3) - q‖ ∂sigma| ≤ K := by
   sorry
 
